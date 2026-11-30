@@ -44,7 +44,13 @@ def language_label(code: str) -> str:
 
 
 def eligible_display_table(eligible: pd.DataFrame) -> pd.DataFrame:
-    """Keep every source category field visible in the eligible-feed table."""
+    """Show source ownership metadata and categories without changing the queue."""
+    display = eligible.copy()
+    for field in ("itunesAuthor", "itunesOwnerName"):
+        values = display.get(field, pd.Series("", index=display.index, dtype="object"))
+        display[field] = (
+            values.fillna("").astype(str).str.strip().replace("", "Not provided by source")
+        )
     category_labels = {
         "category1": "Primary category",
         **{
@@ -52,9 +58,11 @@ def eligible_display_table(eligible: pd.DataFrame) -> pd.DataFrame:
             for i in range(2, 9)
         },
     }
-    return eligible[
+    return display[
         [
             "title",
+            "itunesAuthor",
+            "itunesOwnerName",
             *CATEGORY_COLUMNS,
             "latest_episode",
             "episode_count",
@@ -65,6 +73,8 @@ def eligible_display_table(eligible: pd.DataFrame) -> pd.DataFrame:
     ].rename(
         columns={
             "title": "Title",
+            "itunesAuthor": "Author / publisher (source)",
+            "itunesOwnerName": "Owner (source)",
             **category_labels,
             "latest_episode": "Latest episode (UTC)",
             "episode_count": "Episodes",
@@ -222,6 +232,12 @@ if eligible.empty:
 else:
     table = eligible_display_table(eligible)
     st.dataframe(table, use_container_width=True, hide_index=True)
+    st.caption(
+        "Author / publisher and owner are source-reported Podcast Index metadata "
+        "(itunesAuthor and itunesOwnerName), not verified legal ownership or rights. "
+        "Not provided by source means the field is missing. "
+        "Ownership metadata does not exclude feeds from this queue."
+    )
     selected_feed_index = st.selectbox(
         "Read a feed description",
         options=eligible.index.tolist(),

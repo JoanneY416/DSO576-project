@@ -46,6 +46,8 @@ def test_eligible_display_table_shows_all_source_category_fields() -> None:
 
     assert list(table.columns) == [
         "Title",
+        "Author / publisher (source)",
+        "Owner (source)",
         "Primary category",
         "Secondary category 1",
         "Secondary category 2",

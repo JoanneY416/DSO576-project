@@ -39,6 +39,27 @@ cd DSO576-project
 uv run python check_numbers.py
 ```
 
+## Source author and owner (O2)
+
+The results table shows **Author / publisher (source)** (`itunesAuthor`) and
+**Owner (source)** (`itunesOwnerName`) beside each title. Blank, null, or absent
+fields display **Not provided by source**. These are source-reported metadata,
+not verified legal ownership or rights. A feed is not excluded because of its
+owner: the manager can inspect the metadata before doing ownership and rights
+research. Filtering, counts, and ranking do not depend on these display fields.
+
+Run the focused ownership-display regression checks (uses the bundled CSV):
+
+```text
+uv run python -m unittest discover -s tests -p test_ownership_display.py -v
+```
+
+Run the complete pytest suite:
+
+```text
+uv run pytest -q
+```
+
 ## Project files
 
 - `app.py` — Streamlit app and screening rules.
