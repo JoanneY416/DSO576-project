@@ -1,0 +1,272 @@
+{
+  "scope": "Bundled SQLite cross-check only; not publisher-original verification",
+  "database_sha256": "2b5c74049638594052409d5345c7e976bdf59ea05219a9c55485601c073ff99a",
+  "source_snapshot_utc": "2026-11-28T23:05:00+00:00",
+  "rows": 68445,
+  "cases": [
+    {
+      "name": "true-crime-30-days",
+      "eligible": 2256,
+      "all_funnel_counts": [
+        68445,
+        40268,
+        2964,
+        2266,
+        2266,
+        2266,
+        2256
+      ],
+      "ordered_ids_sha256": "95595c9bc6480aa7250711362ac1f10964f6f71bea1aefe30e6f814a3a137c34",
+      "first_ten_ids": [
+        923571,
+        7624359,
+        7336238,
+        7654521,
+        637249,
+        54622,
+        1335810,
+        337654,
+        5733267,
+        470582
+      ],
+      "status": "PASS: all funnel counts and every ordered ID agree"
+    },
+    {
+      "name": "true-crime-90-days",
+      "eligible": 2679,
+      "all_funnel_counts": [
+        68445,
+        52609,
+        3826,
+        2691,
+        2691,
+        2691,
+        2679
+      ],
+      "ordered_ids_sha256": "6fc2593ad9a959544fb5b0245f26afbac17535f0b463aa9ca9552b5158b31158",
+      "first_ten_ids": [
+        923571,
+        7624359,
+        7336238,
+        7654521,
+        637249,
+        54622,
+        1335810,
+        337654,
+        5733267,
+        470582
+      ],
+      "status": "PASS: all funnel counts and every ordered ID agree"
+    },
+    {
+      "name": "children-any",
+      "eligible": 6283,
+      "all_funnel_counts": [
+        68445,
+        52609,
+        8849,
+        6377,
+        6377,
+        6377,
+        6283
+      ],
+      "ordered_ids_sha256": "cfcfaf76c754465ea64ba01bb4b55cfec3dbd9a3eb862eb561ba661ddc8ca03c",
+      "first_ten_ids": [
+        3026387,
+        7291918,
+        7170927,
+        318754,
+        4411111,
+        198977,
+        986228,
+        6285548,
+        69880,
+        4542681
+      ],
+      "status": "PASS: all funnel counts and every ordered ID agree"
+    },
+    {
+      "name": "children-not-explicit",
+      "eligible": 5826,
+      "all_funnel_counts": [
+        68445,
+        52609,
+        8849,
+        6377,
+        5916,
+        5916,
+        5826
+      ],
+      "ordered_ids_sha256": "f3f90faad65c980c9c1a1876da42ad45f49a32019b478439d6bca8f21cda23bb",
+      "first_ten_ids": [
+        3026387,
+        7170927,
+        318754,
+        4411111,
+        198977,
+        986228,
+        6285548,
+        69880,
+        4542681,
+        6049373
+      ],
+      "status": "PASS: all funnel counts and every ordered ID agree"
+    },
+    {
+      "name": "spanish-music-all-variants",
+      "eligible": 1567,
+      "all_funnel_counts": [
+        68445,
+        4276,
+        1895,
+        1569,
+        1569,
+        1569,
+        1567
+      ],
+      "ordered_ids_sha256": "4a64af0682e2db15585d379406eb2632a072abaafe185c96442cf56e196bd14a",
+      "first_ten_ids": [
+        544181,
+        796750,
+        178092,
+        30034,
+        1162875,
+        392196,
+        6268461,
+        6245127,
+        461126,
+        358648
+      ],
+      "status": "PASS: all funnel counts and every ordered ID agree"
+    },
+    {
+      "name": "wellness-health",
+      "eligible": 20788,
+      "all_funnel_counts": [
+        68445,
+        52609,
+        29117,
+        20880,
+        20880,
+        20880,
+        20788
+      ],
+      "ordered_ids_sha256": "833c6925036c5f91234edef16f690cdd14b07dfb17f58e75a7e312d6f53bf521",
+      "first_ten_ids": [
+        217806,
+        839823,
+        5802935,
+        466582,
+        5953974,
+        837088,
+        7042760,
+        8110342,
+        942016,
+        318135
+      ],
+      "status": "PASS: all funnel counts and every ordered ID agree"
+    }
+  ],
+  "score_range": [
+    0,
+    9
+  ],
+  "opening_feed_inspection": [
+    {
+      "id": 923571,
+      "title": "48 Hours",
+      "categories": [
+        "tv",
+        "film",
+        "true crime"
+      ],
+      "description": "<p>“48 Hours” uncovers the narrative behind crime and justice cases that have left a lasting mark on society. Award-winning CBS News correspondents thoughtfully examine the complexities of each crime by transporting you to the heart of the investigation through key evidence and gripping interviews with critical figures from the case. The unmatched reporting has made a tangible difference in countless lives, leading to the exoneration of wrongly convicted individuals and the reopening — and resolution — of previously closed cold cases.</p><p>Listen to a new “48 Hours” episode every Monday and then go deeper into the case on Tuesdays with the immersive “Post Mortem” series — producers and correspondents join host Anne-Marie Green to discuss key evidence, dead ends, mishaps, and stranger-than-fiction twists they faced in the field. Also available on the 48 Hours YouTube channel. Plus, every Wednesday and Thursday, we’ll revisit a classic “48 Hours” episode. </p><p>Get ad-free access to 48"
+    },
+    {
+      "id": 7624359,
+      "title": "Always True Crime",
+      "categories": [
+        "documentary",
+        "true crime"
+      ],
+      "description": "Always True Crime is a network of gripping and unmissable true crime storytelling.<br><br>Want to find your next true crime addiction? Subscribe here for new content from our network of shows as they drop. UK True Crime, Murder Mile, True Crime Enthusiast and much more, all in one feed!<hr><p style='color:grey; font-size:0.75em;'> Hosted on Acast. See <a style='color:grey;' target='_blank' rel='noopener noreferrer' href='https://acast.com/privacy'>acast.com/privacy</a> for more information.</p>"
+    },
+    {
+      "id": 7336238,
+      "title": "Amy Robach & T.J. Holmes Present",
+      "categories": [
+        "news",
+        "true crime"
+      ],
+      "description": "Amy Robach and TJ Holmes Present, an iHeartRadio podcast."
+    },
+    {
+      "id": 7654521,
+      "title": "Coffeehouse Crime",
+      "categories": [
+        "society",
+        "culture",
+        "documentary",
+        "true crime"
+      ],
+      "description": "Coffeehouse Crime is a true crime podcast that delivers calm, detailed, and respectful storytelling of real criminal cases. Each episode focuses on thorough research, clear timelines, and factual narration, allowing listeners to understand how crimes unfolded without sensationalism. With a documentary-style approach, this podcast is ideal for listeners who appreciate structured investigations, real evidence, and thoughtful crime analysis.<br /><br />Become a supporter of this podcast: <a href=\"https://www.spreaker.com/podcast/coffeehouse-crime--6847844/support?utm_source=rss&utm_medium=rss&utm_campaign=rss\">https://www.spreaker.com/podcast/coffeehouse-crime--6847844/support</a>."
+    },
+    {
+      "id": 637249,
+      "title": "CreepsMcPasta Creepypasta Radio",
+      "categories": [
+        "fiction",
+        "drama",
+        "true crime"
+      ],
+      "description": "'Creepypastas' are the urban legends of the internet. A new age of horror told through digital word of mouth."
+    },
+    {
+      "id": 54622,
+      "title": "Crime Stories with Nancy Grace",
+      "categories": [
+        "news",
+        "true crime"
+      ],
+      "description": "Nancy Grace dives deep into the day’s most shocking crimes and asks the tough questions in her new daily podcast – Crime Stories with Nancy Grace. Nancy Grace had a perfect conviction record during her decade as a prosecutor and used her TV show to find missing people, fugitives on the run and unseen clues. Now, she will use the power of her huge social media following and the immediacy of the internet to deliver daily bombshells!Theme Music: Audio Network"
+    },
+    {
+      "id": 1335810,
+      "title": "Crime World",
+      "categories": [
+        "true crime"
+      ],
+      "description": "<p>Hit podcast about criminals, drugs and the sins of the underworld - now with further in-depth investigations and exclusive insights at our new website crimeworld.com.</p><br><p>An Unlikely Statesman: How Gerry 'The Monk' Hutch Almost Got Elected is OUT NOW - https://www.crimeworld.com/podcast-series/an-unlikely-statesman/</p><br><p>Creative Commons License Attribution (CC BY): Music by ketsa.uk</p><hr><p style='color:grey; font-size:0.75em;'> Hosted on Acast. See <a style='color:grey;' target='_blank' rel='noopener noreferrer' href='https://acast.com/privacy'>acast.com/privacy</a> for more information.</p>"
+    },
+    {
+      "id": 337654,
+      "title": "Cybermidnight Club– Hackers, Cyber Security and Cyber Crime",
+      "categories": [
+        "true crime"
+      ],
+      "description": "Cybermidnight Club– Hackers, Cyber Security and Cyber Crime is a trailblazing podcast by Alberto Daniel Hill, an expert in cybersecurity and the first person in Uruguay to serve prison for a computer-related crime. A crime he isn’t guilty of, perhaps one which never happened. Join Alberto as he dives deep into the world of hackers and cybersecurity in his riveting podcast.In this series, Alberto provides firsthand insights into the dark web and expert analysis of cybersecurity issues that are central to our present digital age."
+    },
+    {
+      "id": 5733267,
+      "title": "Dark Mysteries — Unsolved Mysteries. Forgotten Secrets. Unanswered Questions.",
+      "categories": [
+        "fiction",
+        "science",
+        "true crime"
+      ],
+      "description": "<b>Dark Mysteries — Unsolved Mysteries. Forgotten Secrets. Unanswered Questions.</b><br /><br />Step beyond the ordinary. Each episode is an original dark mystery — built from the patterns, fears, and unexplained moments that keep surfacing in real life. These are not retellings. Not recycled threads.<br /><br />Not secondhand accounts. They are stories that feel like they could have happened… or already did.<br /><br />From quiet psychological shifts to full breaks in reality, from systems that don’t behave the way they should to moments that don’t line up — every episode follows a single thread: something isn’t right.<br /><br />Some lean into crime. Some into the unknown. Some sit in that uncomfortable space in between. All of them stay with you.<br /><br />Listen if you’re drawn to: unanswered questions, strange patterns, subtle dread, and stories that leave just enough room for doubt.<br /><br />#TrueCrime #Paranormal #Unexplained #Mystery #DarkStories<br /><br />Become a supporte"
+    },
+    {
+      "id": 470582,
+      "title": "Darkness Radio",
+      "categories": [
+        "leisure",
+        "hobbies",
+        "religion",
+        "spirituality",
+        "true crime"
+      ],
+      "description": "<div>The Best in Paranormal Talk Radio<br><br><br><br>Tim Dennis & hosts take listeners on an entertaining journey into all aspects of the supernatural, from ghosts and aliens, to monsters, mysteries, myths & legends with guest experts, experiencers and eye witnesses. With over 16 years experience they continue to be your guides to the encounters that seem to lie just outside the limits of normal life and just past the boundaries of the darkness on the edge of every town.<br><br></div>"
+    }
+  ]
+}

@@ -1,20 +1,20 @@
 Point,Observed status,Evidence,Remaining action
-R1.1,Implemented; source rerun pending,build_decision_scope.py; validation part 3,Obtain retained original and rerun check_full_source.py
+R1.1,Implemented; historical original-source record linked,ba14faf; f1fef47; history-evidence.json,Retain source provenance; no repeat claimed
 R2.1,Locally reviewed,validation part 2,Confirm final PDF cases after integration
 R2.2,Assumption labels clarified,validation part 2,Team review of each decision premise
-R3.1,Implemented; local tests pass,app.py; description regression,Fresh public-browser check
+R3.1,Implemented; historical public evidence and local tests,f1fef47; description test; history-evidence.json,Routine public-link check at hand-in
 R4.1,Implemented; local tests pass,tests/test_language_variants.py,Fresh public Spanish check
 R5.1,Exact typed-value page tests pass,tests/test_feedback_inputs.py,Repeat on final public app
 R5.2,Local fixture and published tests pass,test_mvp_validation.py; tests/test_published_results.py,Verify final public funnel
 R5.3,Controlled empty-content fixture passes,test_empty_result_message_names_explicit_preference,Public empty-branch check where applicable
 R6.1,Existing rationale retained; comparison evidence limited,validation part 1,Team review of switching claim and named comparison
 R6.2,Existing reasons retained,validation part 1,Team confirmation
-R7.1,Documentation improved; original output pending,check_full_source.py; validation part 3,Attach unchanged original-source stdout and download record
-R7.2,Inherited inspection documented,validation part 3,Confirm final opening rows
+R7.1,Historical original-source results retained; bundled scope independently rechecked,validation part 3; check_full_source.py; check_scope_results.py,Original console log may be attached if available; do not fabricate it
+R7.2,Opening records reproducibly inspected,scope-results.json; validation part 3,Review interpretation of source descriptions
 R7.3,Scope range measured and documented,verification-evidence/scope-profile.json,Verify meaning against source overview
 R8.1,Command and decision explanations present,README.md; validation part 4,Run after final integration
 R8.2,All six baseline passes and six numeric mutation failures,check_mutation_evidence.py; verification-evidence/,Rerun if app or data changes
-R8.3,Published tests read bundled app data,tests/test_published_results.py,Retain data and tests together
+R8.3,Actual-data counts and complete ordered-ID comparisons pass,test_published_results.py; test_scope_order.py,Keep tests and bundled data together
 R8.4,Conflicting standalone wording corrected,validation part 4,Review final PDF
-R9.1,Local checks documented; final consistency open,tests/test_hardening.py; validation part 4,Public browser and cross-artifact release check
+R9.1,Local checks plus applicable historical public evidence; PDFs rendered,history-evidence.json; scope-results.json; final-tests.txt,Routine public availability check and later video consistency
 R10.1,Excluded by user; unfinished,response-letter R10.1,Separate final video work later

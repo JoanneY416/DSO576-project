@@ -1,0 +1,64 @@
+{
+  "historical_records": [
+    {
+      "commit": "ba14faf49f54840d41058f117fd55b597f9beef8",
+      "committed_at": "2026-12-01T18:43:24-08:00",
+      "subject": "Use complete decision-scope podcast database",
+      "url": "https://github.com/JoanneY416/DSO576-project/commit/ba14faf49f54840d41058f117fd55b597f9beef8"
+    },
+    {
+      "commit": "f1fef47b0e48b19bebeb90f5aefcc55cd0aa8c8f",
+      "committed_at": "2026-12-01T19:04:46-08:00",
+      "subject": "Document live full-scope validation evidence",
+      "url": "https://github.com/JoanneY416/DSO576-project/commit/f1fef47b0e48b19bebeb90f5aefcc55cd0aa8c8f"
+    },
+    {
+      "commit": "eff103d28955634f7935e48650e2411146f09e52",
+      "committed_at": "2026-12-01T19:37:03-08:00",
+      "subject": "Refresh persona cases with final live evidence",
+      "url": "https://github.com/JoanneY416/DSO576-project/commit/eff103d28955634f7935e48650e2411146f09e52"
+    },
+    {
+      "commit": "66568d3d0b595505fb5b9841b09741458455092d",
+      "committed_at": "2026-12-01T19:38:55-08:00",
+      "subject": "Update validation PDF with final cases",
+      "url": "https://github.com/JoanneY416/DSO576-project/commit/66568d3d0b595505fb5b9841b09741458455092d"
+    }
+  ],
+  "app_unchanged_since_live_record": true,
+  "scope_unchanged_since_live_record": true,
+  "screenshots": [
+    {
+      "path": "screenshots/final-true-crime-30-days.png",
+      "sha256": "043198d496ac2079979eee50b77ba3724af86beb36151e0bac23b24998f0c3a4"
+    },
+    {
+      "path": "screenshots/final-true-crime-90-days.png",
+      "sha256": "1d121b091f7be40f3ca112336fa6b183dfeea6f03a75407a2c9781bfc5429aea"
+    },
+    {
+      "path": "screenshots/final-kids-any-90-days.png",
+      "sha256": "af02fde57ec63b0d70ef16c5b56cb7270c3087c9026c37bea922555b0d503fa1"
+    },
+    {
+      "path": "screenshots/final-kids-not-explicit-90-days.png",
+      "sha256": "b5ae8e301b5c89c563d827c43c21e79f19bb8f865d2342a0903cf88a80f90d90"
+    },
+    {
+      "path": "screenshots/final-spanish-music-90-days.png",
+      "sha256": "cd834606612aed19cde2780d10f4d5b4ca4a3e78cf47001b1db177c0d4f76550"
+    },
+    {
+      "path": "screenshots/final-health-90-days.png",
+      "sha256": "6081043fe9991a924549df553c40eacba2bb0e1d5c6a0fdcbb8523ef64a8cf96"
+    },
+    {
+      "path": "screenshots/final-description-reader.png",
+      "sha256": "a1458025116026cedf23524741265e522d1d51daeb0140787e386c75019c6c66"
+    }
+  ],
+  "limitations": [
+    "This indexes actual historical team records; it is not a new public-browser session.",
+    "The publisher-original database and its raw console output were not found in the tracked tree. The source-result table remains the committed historical evidence."
+  ]
+}

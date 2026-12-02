@@ -106,4 +106,15 @@ uv run python check_full_source.py --database ../dataset_podcast-index/data/podc
 The current export is available from
 [Podcast Index](https://public.podcastindex.org/podcastindex_feeds.db.tgz), but it
 may contain a different snapshot. See validation part 3 for acquisition steps,
-the exact snapshot requirement, and the remaining original-source evidence gap.
+the exact snapshot requirement, and the committed original-source verification records.
+
+To independently compare all six shipped result lists and their full order using
+SQL against the app calculation:
+
+```text
+uv run python check_scope_results.py
+```
+
+This check uses the bundled scope, and supplements the publisher-original check;
+it does not prove extraction coverage by itself. Historical public/source
+verification is indexed in `verification-evidence/history-evidence.json`.

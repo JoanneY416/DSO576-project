@@ -101,7 +101,7 @@ def screen_case(
     rows = connection.execute(
         f"""
         WITH candidates AS (
-            SELECT id, title, episodeCount, popularityScore,
+            SELECT rowid AS source_position, id, title, episodeCount, popularityScore,
                    coalesce(trim(podcastGuid), '') AS guid
             FROM podcasts
             WHERE {base}
@@ -110,17 +110,18 @@ def screen_case(
               {content_condition}
               AND {score_condition}
         ), ranked AS (
-            SELECT id, title, episodeCount, popularityScore,
+            SELECT source_position, id, title, episodeCount, popularityScore,
                    ROW_NUMBER() OVER (
-                       PARTITION BY CASE WHEN guid = '' THEN CAST(id AS TEXT) ELSE guid END
-                       ORDER BY id
+                       PARTITION BY (guid = ''),
+                           CASE WHEN guid = '' THEN CAST(source_position AS TEXT) ELSE guid END
+                       ORDER BY source_position
                    ) AS guid_position
             FROM candidates
         )
         SELECT id
         FROM ranked
         WHERE guid_position = 1
-        ORDER BY popularityScore DESC, episodeCount DESC, title ASC
+        ORDER BY popularityScore DESC, episodeCount DESC, title ASC, source_position ASC
         """,
         parameters,
     ).fetchall()

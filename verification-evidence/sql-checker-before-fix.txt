@@ -1,0 +1,28 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+________ test_sql_keeps_first_source_row_not_lowest_id_for_shared_guid _________
+tests/test_scope_order.py:18: in test_sql_keeps_first_source_row_not_lowest_id_for_shared_guid
+    assert _sql_ids([(9, "First", "shared"), (1, "Second", "shared")]) == [9]
+E   assert [1] == [9]
+E     
+E     At index 0 diff: 1 != 9
+E     Use -v to get more diff
+_____________ test_sql_preserves_source_order_for_exact_sort_ties ______________
+tests/test_scope_order.py:22: in test_sql_preserves_source_order_for_exact_sort_ties
+    assert _sql_ids([(9, "Same", "z-guid"), (3, "Same", "a-guid")]) == [9, 3]
+E   assert [3, 9] == [9, 3]
+E     
+E     At index 0 diff: 3 != 9
+E     Use -v to get more diff
+________ test_sql_blank_guid_cannot_collide_with_numeric_nonblank_guid _________
+tests/test_scope_order.py:26: in test_sql_blank_guid_cannot_collide_with_numeric_nonblank_guid
+    assert _sql_ids([(1, "Blank", ""), (2, "Named", "1")]) == [1, 2]
+E   assert [1] == [1, 2]
+E     
+E     Right contains one more item: 2
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_scope_order.py::test_sql_keeps_first_source_row_not_lowest_id_for_shared_guid
+FAILED tests/test_scope_order.py::test_sql_preserves_source_order_for_exact_sort_ties
+FAILED tests/test_scope_order.py::test_sql_blank_guid_cannot_collide_with_numeric_nonblank_guid
+3 failed, 1 deselected in 0.65s

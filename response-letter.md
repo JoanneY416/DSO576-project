@@ -1,8 +1,8 @@
 # Response to MVP feedback
 
-> Review draft based on commit 66568d3 plus local test/documentation additions.
-> Pending items are not claimed complete. Team decisions and final release
-> checks remain necessary. No video work was performed in this revision.
+This response cites the team's existing GitHub evidence alongside additional
+local regression checks. Historical work is not marked unfinished merely because
+it was not repeated in this session. Video remains a separate, unfinished item.
 
 ## Required items
 
@@ -11,8 +11,11 @@
 **R1.1.** The app uses a stated English/Spanish, True Crime/Kids/Health/Music,
 180-day-or-less decision scope. Its bundled SQLite file has 68,445 rows, confirmed
 locally. See `build_decision_scope.py`, `check_full_source.py`, and validation
-part 3. The original-source comparison is inherited team evidence; the unchanged
-publisher original is absent here, so rerun stdout remains pending.
+part 3. The original-source table was committed in ba14faf; public result
+verification and screenshots followed in f1fef47. The historical app and scope
+are byte-identical to the current release, as recorded in
+`verification-evidence/history-evidence.json`. The unchanged publisher original
+is not bundled; no new original-source run is claimed.
 
 ### R2 — Cases
 
@@ -20,17 +23,17 @@ publisher original is absent here, so rerun stdout remains pending.
 True Crime-window, Health-outreach, Spanish-Music, and Kids-label decisions.
 
 **R2.2.** Bella, Sofía, and Daniel identify scenario assumptions and cite public
-sources for factual premises. Sophie cites pitching guidance, but her specific
-role/client/campaign setup must also be explicitly marked as a scenario. The
-review revision labels that setup without claiming a real interview. See part 2.
+sources for factual premises. Sophie cites pitching guidance; her specific
+role/client/campaign setup is explicitly marked as a scenario without claiming
+a real interview. See part 2.
 
 ### R3 — Descriptions
 
 **R3.1.** The app's **Read a feed description** selector displays the selected
 feed's complete source text, or an explicit missing-description message. See
-`app.py`, `test_selected_feed_shows_its_full_description`, and part 4's inherited
-public screenshot. Local tests passed; fresh public-browser verification remains
-open.
+`app.py`, `test_selected_feed_shows_its_full_description`, and part 4's
+public screenshot recorded in f1fef47. The app/data have not changed since that
+recorded public inspection, and local tests supplement the retained evidence.
 
 ### R4 — Languages
 
@@ -85,21 +88,27 @@ status.
 **R7.1(a).** `check_full_source.py` independently queries the unchanged publisher
 SQLite file without importing the app. Part 3 now adds the archive source,
 dataset download instructions, command, and exact snapshot requirement.
-**Open:** attach original-source rerun stdout and verify the download-date record.
-A current publisher download may be a different snapshot and cannot automatically
-reproduce the retained November 28 results.
+The historical source/app table and source metadata are retained and linked
+to their commits rather than classified as missing work. Raw publisher-run
+console output is not in the tracked tree; it can be attached if the team has it.
+A current publisher download may be a different snapshot and must not be used
+as if it automatically reproduces the November 28 file. No new original-source
+run or independent download-date observation is claimed.
 
 **R7.1(b).** Part 3 places source/app values side by side for all six screens.
 Local page tests reproduce all six app counts, including both Kids preferences.
-The source-side values remain prior team evidence until the original-source
-rerun is attached.
+The source-side values are the team's committed prior check. In addition,
+`check_scope_results.py` now reproduces every stage and ordered eligible ID on
+the shipped scope using SQL independently of the app's pandas filters; all six
+cases agree. This supplements, and does not replace, original-source evidence.
 
-**R7.2.** Part 3's retained inspection names opening-result feeds including 48
-Hours, Always True Crime, and Coffeehouse Crime and explains primary/secondary
-category matches.
+**R7.2.** Part 3 identifies opening-result feeds including 48 Hours, Always
+True Crime, and Coffeehouse Crime and explains primary/secondary category matches.
+The new scope audit saves all first-ten IDs, categories, and source descriptions
+in `verification-evidence/scope-results.json`, making the inspection reproducible.
 
 **R7.3.** Part 3 defines score-descending, episodes-descending, title-ascending
-ordering and the API/app/developer-request signal. It now gives the measured
+ordering, source order for exact ties, and the API/app/developer-request signal. It now gives the measured
 bundled-scope score range 0–9. `verification-evidence/scope-profile.json` records
 the local measurement and file hash; it is not a verified original-full-file
 range.
@@ -120,20 +129,27 @@ wrong value and assertion. Full output is in
 to that error, not every possible error.
 
 **R8.3.** Published-page tests read the same SQLite scope as the app and assert
-both the displayed metric and table length. Fixtures add boundary coverage. No
-existing test was removed or weakened.
+both the displayed metric and table length. Fixtures add boundary coverage. The scope audit also checks every ordered ID.
+Three focused regressions protect the corrected SQL checker's source-first
+deduplication, exact-tie stability, and blank-GUID key isolation. No existing
+test was removed or weakened.
 
 **R8.4.** Part 4 now consistently explains that `check_standalone.py` checks files
 and HTTP health/root responses, not successful page calculation. Page-level
 AppTest checks provide separate evidence.
 
+The complete updated suite reports **50 passed**. The complete output is
+`verification-evidence/final-tests.txt`.
+
 ### R9 — Hardening
 
 **R9.1.** Part 4 describes all five categories and separates local AppTest evidence
 from public-browser verification. It includes the exact typed-value checks and
-corrects obsolete screenshot statements. **Open:** final public-browser operation
-and layout, visual PDF inspection, and final video consistency. These are release
-tasks, not inherent limits, and are not claimed complete.
+corrects obsolete screenshot statements. The existing
+public screenshots and observations remain applicable because app/data identity
+was verified against their commit. PDFs were regenerated and rendered for
+layout inspection. A routine signed-out hosting check at hand-in and final video
+consistency remain release tasks; neither is presented as completed here.
 
 ### R10 — Video
 
@@ -167,17 +183,22 @@ First-row nonblank GUID handling remains unchanged; full-source collision and
 future-timestamp checks and the resulting rule decision remain open. This review
 does not claim that GUID collisions preserve unrelated shows.
 
-**O6.** The wellness case still needs a matched alternative-tool demonstration or
-a team revision to its comparative claim. Its PR-agency user also needs explicit
-alignment with the app's stated audience. No comparative evidence was invented.
+**O6.** The wellness case now limits its conclusion to the demonstrated repeatable
+feed screen, explicitly says no matched alternative-tool comparison was done,
+and identifies PR research as an adjacent use of the same screening task rather
+than a campaign-suitability product claim. No comparative evidence was invented.
 
 **O7.** Tag-boundary and hand-checked Spanish sample-ID tests exist. Kids sample
-tests assert ordered IDs. Published-scope page tests check counts/table length;
-the original-source script compares full ordered IDs when run. Additional
-order/definition checks remain a team choice.
+tests assert ordered IDs. Published-scope page tests check counts/table length; the added scope SQL
+audit checks every ordered ID for all six results. Three checker regressions
+protect first-row duplicate retention, stable exact ties, and blank-GUID keys.
+The original-source script still compares source/scope ordered IDs when run.
 
 **O8.** Show/feed links and list export remain absent. Adoption or deferral and
 its reason require the team's decision.
 
-**O9.** Prior team records report public checks. No new signed-out public-browser
-session was run here; final wake/link/control verification remains open.
+**O9.** Commit f1fef47 records public checks and final screenshots. The new history
+index confirms the checked app/data match the current release; these are existing
+evidence, not missing work. A fresh signed-out wake/link/control check at hand-in
+is still prudent because hosting availability can change. No new browser session
+is claimed.

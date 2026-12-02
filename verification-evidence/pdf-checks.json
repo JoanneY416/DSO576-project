@@ -1,0 +1,12 @@
+[
+  {
+    "file": "validation.pdf",
+    "pages": 19,
+    "text_and_margin_checks": "PASS"
+  },
+  {
+    "file": "response-letter.pdf",
+    "pages": 4,
+    "text_and_margin_checks": "PASS"
+  }
+]

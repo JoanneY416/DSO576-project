@@ -1,6 +1,6 @@
 # Podcast Opportunity Explorer validation
 
-> Review copy based on GitHub commit 66568d3, with local test/documentation additions. The original publisher database and final public deployment have not been rechecked in this revision. Final video and release-consistency work remain pending.
+> Evidence update: this report retains the team's committed original-source results and public-app screenshots. Additional local checks verify all six bundled results and their full order. A new public-browser session and a new publisher-original execution are not claimed. Final video work remains separate.
 
 Podcast Opportunity Explorer helps iHeartMedia content-acquisition managers make an initial research queue of podcast feeds to investigate. The app searches a complete, stated 68,445-row decision scope extracted from the 4,773,746-row Podcast Index source snapshot of November 28, 2026. It supports English and Spanish language variants in the True Crime, Kids, Health, and Music categories, using category, activity window, episode history, explicit-content preference, and a discovery-score threshold. It supports research prioritization, not an acquisition decision: the data do not measure audience, rights, ownership, revenue, brand safety, or commercial fit.
 
@@ -14,7 +14,7 @@ The design deliberately does not rank feeds as acquisition targets or predict co
 
 For the acquisition manager's first-pass research-queue decision, the practical alternative is a manual workflow: search a podcast directory, open publisher pages, listen to recent episodes, and maintain a spreadsheet of possible leads. That is a proposed workflow for this case, not a verified iHeartMedia internal process. [Podcast Index](https://podcastindex.org/) provides a public catalog and API for feed lookup. [Rephonic](https://rephonic.com/) offers topic search, listener and podcast information, contact details, and target-list tools. For the same task of finding leads in a content area, those tools help a manager locate and inspect individual shows; Rephonic serves the manager better when the next step needs audience or contact information, which this app does not contain. Their catalogs and rules differ, so this report does not claim that either tool returns the same count as the Explorer. The Explorer adds one thing at the earlier screening step: an inspectable, repeatable definition of the category, language, activity, episode-history, explicit-content, and discovery-signal screen, including how many feeds each rule removes.
 
-The user for whom that added structure is worth switching to is an iHeartMedia acquisition manager building an initial queue for a selected content gap. Compared with an ad hoc manual directory search, the manager can repeat the same screen, see the applied settings and funnel counts, and hand the resulting list to editorial, audience, ownership, and rights reviewers. This is a claim about the first-pass workflow only: the manager must use the current tools and follow-up research for audience, contacts, rights, and commercial assessment.
+The user for whom that added structure is worth switching to is an iHeartMedia acquisition manager building an initial queue for a selected content gap. Compared with an ad hoc manual directory search, the manager can repeat the same screen, see the applied settings and funnel counts, and hand the resulting list to editorial, audience, ownership, and rights reviewers. This is a design rationale about the first-pass workflow, not measured evidence of faster work or user adoption: the manager must use the current tools and follow-up research for audience, contacts, rights, and commercial assessment.
 
 The defaults are workload-screening choices, not claims that they measure acquisition quality. **Ninety days** is the opening activity window because it produces a broader starting queue than a one-month screen while retaining a visible, user-changeable recency rule; a manager who needs only the freshest leads can select 30 or 60 days, and a manager whose queue is too thin can inspect 180 days. **Twenty episodes** is a starting minimum because it removes very short feed histories from the first review pass while remaining adjustable for a manager who wants to investigate a newer series. It does not prove stability, quality, or commercial value. The table sorts by discovery score, then episode count, then title only to give a deterministic first reading order among feeds that already passed the selected rules. The score is not an acquisition rank; ties and all screening limits remain visible, and the manager must not treat row one as the best partnership target.
 
@@ -41,7 +41,7 @@ The 90-day screen adds 423 feeds to Bella's research queue. That is a broader se
 
 Sophie Chen is an influencer-partnerships manager at a PR agency representing a wellness brand that plans an early-2027 launch. She must decide which health and wellness podcasts to research for a possible guest appearance by the brand's founder. A poor shortlist wastes outreach time and campaign resources on inactive shows or shows that are unsuitable for the brand's intended audience.
 
-Sophie's identity, PR-agency role, wellness client, launch timing, and screening choices are scenario assumptions, not verified arrangements or an interview with a real person.
+Sophie's identity, PR-agency role, wellness client, launch timing, and screening choices are scenario assumptions, not verified arrangements or an interview with a real person. This is an adjacent application of the same category/language/activity feed-screening task used by the acquisition manager; it does not broaden the product claim to campaign suitability or PR outreach recommendations.
 
 Sophie normally researches a podcast's content, audience, format, and previous guests before pitching it, as [Curzon PR's pitching guidance](https://curzonpr.com/theprinsider/how-to-pitch-to-podcasts-a-playbook-for-pr-firms/) recommends. She could search directories such as Listen Notes and use [Rephonic's podcast-search tool](https://rephonic.com/blog/podcast-search-tool/) to investigate estimated audience, listener demographics, and prior guests. Those alternatives remain necessary: the app's feed metadata cannot establish audience fit, listener engagement, or whether a show accepts outside guests.
 
@@ -53,7 +53,7 @@ The final app reported 52,609 active English-language feeds inside its stated de
 
 The 20,788 feeds are therefore leads for research, not proof of partnership opportunities. In particular, the discovery score is not audience size, downloads, engagement, revenue, or partnership suitability. Sophie should narrow the queue by reviewing source descriptions and author/owner metadata, then check audience demographics and interests, guest format and availability, campaign cost, and scheduling using external research tools, podcast websites, and direct host contact. The data do not contain verified guest metadata, transcripts, audience demographics, or rights availability.
 
-**Verdict — prove.** Sophie is better off using the app to create a structured, reproducible first-pass shortlist than relying only on manual directory searches. She must not use it alone to decide which podcasts to contact or partner with. Given the available data, retaining the transparent screening rules and stated limits is preferable to inventing an unreliable guest-interview indicator; Rephonic and direct research remain the next steps for any shortlisted feed.
+**Verdict — limited support for the first screening step.** The app demonstrably produces a repeatable feed list under Sophie's stated selections. This case has not compared an equivalent search in Listen Notes or Rephonic, so it does not establish that the app is faster or better than those tools. Sophie uses the list only as research input; the next step is to examine descriptions and use external audience, format, cost, and guest-availability research before choosing outreach targets.
 
 ### Sofía: Spanish-language nostalgic music and cover versions
 
@@ -192,7 +192,7 @@ The figures are direct crops of the live browser viewport, retaining every selec
 
 ### Main results and definitions
 
-The main result is an ordered list of eligible podcast feeds for a selected category and language screen, plus the list's count and funnel counts. One row is one Podcast Index feed, not necessarily one unique show. A feed is eligible when its latest nonzero episode timestamp is inside the selected activity window ending at the source snapshot; its normalized language is the selected base language or one of that language's regional variants; its category occurs in `category1` through `category8`; its episode count and discovery score meet the selected minimums; and it meets the selected explicit-content preference. Repeated nonblank `podcastGuid` values are deduplicated by retaining the first source row; blank GUIDs remain as separate feeds. The displayed list is ordered by discovery score descending, then episode count descending, then title ascending. Discovery score is a Podcast Index app/developer-request signal, not audience size, quality, or acquisition value. In the bundled 68,445-row decision scope, the observed score range is 0–9 (measured directly from SQLite during this revision). This is an observed scope range, not a claimed theoretical range or a verified range for the original full database.
+The main result is an ordered list of eligible podcast feeds for a selected category and language screen, plus the list's count and funnel counts. One row is one Podcast Index feed, not necessarily one unique show. A feed is eligible when its latest nonzero episode timestamp is inside the selected activity window ending at the source snapshot; its normalized language is the selected base language or one of that language's regional variants; its category occurs in `category1` through `category8`; its episode count and discovery score meet the selected minimums; and it meets the selected explicit-content preference. Repeated nonblank `podcastGuid` values are deduplicated by retaining the first source row; blank GUIDs remain as separate feeds. The displayed list is ordered by discovery score descending, then episode count descending, then title ascending; exact ties retain source-row order. Discovery score is a Podcast Index app/developer-request signal, not audience size, quality, or acquisition value. In the bundled 68,445-row decision scope, the observed score range is 0–9 (measured directly from SQLite during this revision). This is an observed scope range, not a claimed theoretical range or a verified range for the original full database.
 
 The independent source is Podcast Index's original SQLite file, `podcastindex_feeds.db`, downloaded from the publisher and kept unchanged outside this repository. The checked copy is **5,156,528,128 bytes**, was modified **2026-11-28 23:11:39 UTC**, contains **4,773,746 feeds**, and has a latest valid episode timestamp of **2026-11-28 23:05:00 UTC**. This is the period/snapshot for every full-source result below.
 
@@ -272,12 +272,53 @@ that its snapshot matches the bundled metadata. A different downloaded snapshot
 requires rebuilding and revalidating the scope and refreshing all affected
 results; it must not be presented as matching this release automatically.
 
-The current machine's dataset `data/` directory is empty, so this review did not
-rerun `check_full_source.py` against the publisher original. The preceding
-comparison table and original-source claims are retained from the team's prior
-report. Before submission, attach the unedited script stdout and verify the
-file's actual download date from the team's download record. File modification
-time is not proof of download time. This remains a release evidence gap.
+The team already committed the original-source comparison and later public
+verification; absence of the publisher file on the current machine does not mean
+that work was not done. The table above is the retained source/app result record.
+The raw original-source terminal log is not in the tracked tree. Preserve or
+attach it if available; it must not be fabricated from the table. The date and
+file identity are the team's recorded provenance, not a newly observed download;
+file modification time alone is not a download receipt.
+
+### Evidence retained in GitHub history
+
+- [ba14faf — decision-scope source and independent checker](https://github.com/JoanneY416/DSO576-project/commit/ba14faf): added the scope database, metadata, original-source script, and source-result table.
+- [f1fef47 — public full-scope verification](https://github.com/JoanneY416/DSO576-project/commit/f1fef47): recorded all six public totals and the description-reader observation with screenshots.
+- [eff103d — final case refresh](https://github.com/JoanneY416/DSO576-project/commit/eff103d): aligned the personas and cases with the final-scope evidence.
+
+`verification-evidence/history-evidence.json` records exact commit timestamps,
+screenshot hashes, and a code/data identity comparison. The current app and scope
+are identical to those in the recorded public verification. These records remain
+valid historical evidence; they do not promise that hosting is available forever.
+The routine final signed-out link check is still appropriate at submission.
+
+### Additional independent SQL check of the shipped scope
+
+```text
+uv run python check_scope_results.py
+```
+
+This reads the bundled SQLite data with SQL and independently compares every
+funnel stage and the complete ordered ID list with the app's pandas calculation
+for all six main selections. The output and JSON are retained under
+`verification-evidence/scope-results.*`. It also saves the first ten opening
+feeds and their actual source descriptions for inspection. All six comparisons
+pass. This is an additional calculation/order check; it does not establish
+original-to-scope extraction completeness on its own.
+
+The check uncovered a checker defect: SQL had chosen a duplicate winner by
+lowest ID instead of first source row, and exact score/episode/title ties had
+no stable source-order tiebreaker. Blank-GUID synthetic keys could also collide
+with numeric real GUIDs. `check_full_source.py` now uses SQLite source row order
+for duplicate winners and exact ties, and keeps blank/nonblank key namespaces
+separate. This matches the existing app rules; no app calculation or published
+count was changed. Three hand-worked tests fail against the old checker and
+pass with the correction. Their original failure output is preserved in
+`verification-evidence/sql-checker-before-fix.txt`.
+
+For a completely tied sort key, both calculations preserve source order. The
+original-source and extracted-scope SQL comparisons still check their own ordered
+results when run; that original-to-scope execution was not repeated here.
 
 ### Inspection of the opening result
 
@@ -308,7 +349,7 @@ The public deployment was also inspected manually. Selecting **A Tale of Two Hyg
 
 ![Live description-reader verification for A Tale of Two Hygienists Podcast.](screenshots/final-description-reader.png)
 
-The original MVP suite contained 13 tests; the current review suite is reported below. The original regression test, `test_screening_keeps_blank_guid_and_removes_repeat_guid`, constructs a three-row example by hand: two rows share a nonblank GUID and one has a blank GUID. It verifies that the app keeps the first nonblank-GUID row, removes the repeated-GUID row, and retains the blank-GUID row. This protects a consequential property of the feed queue: a repeated identified feed should not be counted twice, while a feed without an identifier should not be discarded merely because it cannot be deduplicated safely.
+The original MVP suite contained 13 tests; the current suite is reported below. The original regression test, `test_screening_keeps_blank_guid_and_removes_repeat_guid`, constructs a three-row example by hand: two rows share a nonblank GUID and one has a blank GUID. It verifies that the app keeps the first nonblank-GUID row, removes the repeated-GUID row, and retains the blank-GUID row. This protects a consequential property of the feed queue: a repeated identified feed should not be counted twice, while a feed without an identifier should not be discarded merely because it cannot be deduplicated safely.
 
 `test_mvp_validation.py` adds coverage for the activity-window boundary, missing episode dates, a category match in `category8`, language selection including English variants, episode and discovery-score boundaries, explicit-content filtering, missing and malformed numeric values during loading, and the empty-result screen. `validate_current_mvp.py` independently recalculates the funnel counts and ordered results for 10 settings directly from the CSV, including the Bella, Sophie, and Sofía screens. `check_standalone.py` checks required bundled files and HTTP health/root responses; it does not prove that the page calculation initialized successfully.
 
@@ -323,7 +364,7 @@ The tests protect four decisions. `test_app.py` protects the queue-counting rule
 
 The published-result and language-variant tests read the same complete decision-scope SQLite data that the app reads; the small hand-worked tests cover boundaries that are hard to guarantee from a changing external source. `validate_current_mvp.py` is a separate CSV-and-standard-library recalculation of the legacy sample rules rather than an import of app logic. `check_standalone.py` checks that required bundled files exist and that Streamlit's health and root HTTP endpoints respond; it does **not** prove that every screen or calculation initialized successfully, which is why the Streamlit app tests are separate.
 
-No MVP test was removed. The new description-column assertion protects R3, the language-family tests protect R4, and the typed-threshold, funnel-stage, and empty-result-message tests protect R5. Each of those changes has a regression test that would fail if its protected behavior disappeared.
+No MVP test was removed. Three new regressions fail against the old SQL checker and pass after correction; a fourth test compares all six shipped lists and their full order. The new description-column assertion protects R3, the language-family tests protect R4, and the typed-threshold, funnel-stage, and empty-result-message tests protect R5. Each of those changes has a regression test that would fail if its protected behavior disappeared.
 
 ### Evidence that tests catch wrong calculations (R8.2)
 
@@ -368,14 +409,15 @@ added, plus six page-level checks for the exact typed inputs named in R5.1.
 
 ### Final local regression run
 
-Command: `uv run pytest -q` (executed using the existing project Python environment).
+Command: `uv run pytest -q` (executed with the project environment).
 
 ```text
-..............................................                           [100%]
-46 passed in 20.31s
+..................................................                       [100%]
+50 passed in 27.05s
 ```
 
-Complete stdout: `verification-evidence/final-tests.txt`.
+Complete stdout: `verification-evidence/final-tests.txt`. The suite now includes
+the six-case full-order SQL comparison and the three checker-defect regressions.
 
 The application code and bundled data are unchanged from commit 66568d3. These
 results were obtained locally with the project environment, not on the public
@@ -395,4 +437,4 @@ This report records repeatable checks of the current repository build, which rea
 
 4. **Data problems.** The duplicate-GUID test confirms that a repeated nonblank GUID is not counted twice while a blank GUID is retained. Loader tests cover zero/missing timestamps, blank episode counts, malformed discovery scores, and whitespace/case normalization. Language tests cover regional tags, including the boundary between `es` and an unrelated tag beginning with the same letters. These tests found the previously reported risk that regional Spanish tags could be omitted; the all-variants rule and its real-data test now protect that behavior. They do not prove that the publisher's source is error-free, so source-metadata limits remain stated beside the results.
 
-5. **Consistency.** The published-result tests compare the displayed card and displayed table for the True Crime, children, Spanish-music, and wellness case selections. The mutation check in the preceding section showed that a wrong page-to-calculation call changes the displayed True Crime result and fails the test. The repository already contains final-scope screenshots and updated case narratives. Those are evidence inherited from commit 66568d3, not newly captured in this review. A fresh public-browser check, PDF visual inspection, and comparison with the final video remain open. No final video work was performed in this revision.
+5. **Consistency.** The published-result tests compare the displayed card and displayed table for the True Crime, children, Spanish-music, and wellness case selections. The mutation check in the preceding section showed that a wrong page-to-calculation call changes the displayed True Crime result and fails the test. The repository already contains final-scope screenshots and updated case narratives. Those are evidence inherited from commit 66568d3, not newly captured in this review. The historical public records are indexed in part 3, and code/data identity has been checked. The regenerated PDFs were rendered for layout inspection; text extraction confirms the required item numbers and recorded test evidence are present. A routine signed-out link check at hand-in and consistency with the future final video remain to be completed. No video work was performed.
