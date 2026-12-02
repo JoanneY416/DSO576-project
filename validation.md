@@ -230,14 +230,38 @@ uv run python check_full_source.py
 
 | Main result / settings | Independent original-source result | Final live-app result | Status |
 | --- | ---: | ---: | --- |
-| True Crime; English variants; 30 days; 20 episodes; Any; score 0 | 2,256 eligible feeds | Pending full-source deployment | Do not use the old sample count of 3 |
-| True Crime; English variants; 90 days; 20 episodes; Any; score 0 | 2,679 eligible feeds | Pending full-source deployment | Do not use the old sample count of 4 |
-| Kids; English variants; 90 days; 20 episodes; Any; score 0 | 6,283 eligible feeds | Pending full-source deployment | Full-source baseline |
-| Kids; English variants; 90 days; 20 episodes; Not explicit only; score 0 | 5,826 eligible feeds | Pending full-source deployment | The episode-only stage is 6,377; the content filter lowers it to 5,916 before deduplication |
-| Music; Spanish variants; 90 days; 20 episodes; Any; score 0 | 1,567 eligible feeds | Pending full-source deployment | Includes regional Spanish tags in one search |
-| Health; English variants; 90 days; 20 episodes; Any; score 0 | 20,788 eligible feeds | Pending full-source deployment | Full-source wellness screen |
+| True Crime; English variants; 30 days; 20 episodes; Any; score 0 | 2,256 eligible feeds | 2,256 eligible feeds | Live deployment passed; do not use the old sample count of 3 |
+| True Crime; English variants; 90 days; 20 episodes; Any; score 0 | 2,679 eligible feeds | 2,679 eligible feeds | Live deployment passed; do not use the old sample count of 4 |
+| Kids; English variants; 90 days; 20 episodes; Any; score 0 | 6,283 eligible feeds | 6,283 eligible feeds | Live deployment passed; full-source baseline |
+| Kids; English variants; 90 days; 20 episodes; Not explicit only; score 0 | 5,826 eligible feeds | 5,826 eligible feeds | Live deployment passed; the episode-only stage is 6,377 and the content filter lowers it to 5,916 before deduplication |
+| Music; Spanish variants; 90 days; 20 episodes; Any; score 0 | 1,567 eligible feeds | 1,567 eligible feeds | Live deployment passed; includes regional Spanish tags in one search |
+| Health; English variants; 90 days; 20 episodes; Any; score 0 | 20,788 eligible feeds | 20,788 eligible feeds | Live deployment passed; full-source wellness screen |
 
-The table is intentionally incomplete until the public app uses this exact database snapshot. At that point, rerun the script and place the live-app value beside each independent value; any difference in count, members, or order must be explained and fixed before submission.
+The 30-day True Crime result was verified in the public deployment on December 1, 2026. The screenshot shows the chosen controls, the original-source snapshot date, all funnel stages, the 2,256 eligible-feed result, and the first rows of the research queue.
+
+![Live True Crime 30-day verification: English variants, 20-episode minimum, Any explicit-content preference, score 0, and 2,256 eligible feeds.](screenshots/final-true-crime-30-days.png)
+
+The same public deployment was checked with the activity window changed to 90 days. It reported 2,679 eligible feeds, matching the independent full-source result.
+
+![Live True Crime 90-day verification: English variants, 20-episode minimum, Any explicit-content preference, score 0, and 2,679 eligible feeds.](screenshots/final-true-crime-90-days.png)
+
+The Kids baseline was also checked in the public deployment. With English variants, 90 days, a 20-episode minimum, Any explicit-content preference, and score 0, it reported 6,283 eligible feeds.
+
+![Live Kids baseline verification: English variants, 90 days, 20-episode minimum, Any explicit-content preference, score 0, and 6,283 eligible feeds.](screenshots/final-kids-any-90-days.png)
+
+The difficult content-filter case was then checked by changing only the explicit-content preference to Not explicit only. The screen shows the episode-qualified group of 6,377, the post-content-filter group of 5,916, and 5,826 eligible feeds after duplicate handling.
+
+![Live Kids Not-explicit-only verification: English variants, 90 days, 20-episode minimum, score 0, a 5,916 post-content-filter count, and 5,826 eligible feeds.](screenshots/final-kids-not-explicit-90-days.png)
+
+The Spanish all-variants Music screen was checked in the public deployment. It reported 1,567 eligible feeds, showing that the screen includes the base Spanish tag and its regional variants rather than only one exact tag.
+
+![Live Spanish all-variants Music verification: 90 days, 20-episode minimum, Any explicit-content preference, score 0, and 1,567 eligible feeds.](screenshots/final-spanish-music-90-days.png)
+
+The Health screen was also verified in the public deployment. With English variants, 90 days, a 20-episode minimum, Any explicit-content preference, and score 0, it reported 20,788 eligible feeds.
+
+![Live Health verification: English variants, 90 days, 20-episode minimum, Any explicit-content preference, score 0, and 20,788 eligible feeds.](screenshots/final-health-90-days.png)
+
+The remaining rows are intentionally marked pending until the public app is checked with those exact settings. Any difference in count, members, or order must be explained and fixed before submission.
 
 ### Inspection of the opening result
 
@@ -263,6 +287,10 @@ uv run pytest -q
 
 This test protects the source-description display; it does not establish that a description proves
 audience, rights, ownership, brand safety, or partnership value.
+
+The public deployment was also inspected manually. Selecting **A Tale of Two Hygienists Podcast** shows its source-provided description beneath the selector; the screen does not generate or infer this text.
+
+![Live description-reader verification for A Tale of Two Hygienists Podcast.](screenshots/final-description-reader.png)
 
 The automated suite contains 13 tests. The original regression test, `test_screening_keeps_blank_guid_and_removes_repeat_guid`, constructs a three-row example by hand: two rows share a nonblank GUID and one has a blank GUID. It verifies that the app keeps the first nonblank-GUID row, removes the repeated-GUID row, and retains the blank-GUID row. This protects a consequential property of the feed queue: a repeated identified feed should not be counted twice, while a feed without an identifier should not be discarded merely because it cannot be deduplicated safely.
 
