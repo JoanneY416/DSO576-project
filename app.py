@@ -1,6 +1,8 @@
 """Podcast Opportunity Explorer: a screening tool, not a deal recommendation."""
 
+import json
 from pathlib import Path
+import sqlite3
 
 import pandas as pd
 import streamlit as st
@@ -8,14 +10,21 @@ from babel import Locale
 from babel.core import UnknownLocaleError
 
 
-DATA_PATH = Path(__file__).parent / "data" / "podcasts_sample.csv"
+DATA_PATH = Path(__file__).parent / "data" / "podcastindex_decision_scope.db"
+SCOPE_METADATA_PATH = DATA_PATH.with_suffix(".json")
 CATEGORY_COLUMNS = [f"category{i}" for i in range(1, 9)]
+SUPPORTED_CATEGORIES = ("health", "kids", "music", "true crime")
 
 
 @st.cache_data
 def load_feeds(path: str) -> pd.DataFrame:
-    """Load the public sample and make screening fields explicit."""
-    feeds = pd.read_csv(path, low_memory=False)
+    """Load the complete, stated decision scope and make screening fields explicit."""
+    source = Path(path)
+    if source.suffix == ".db":
+        with sqlite3.connect(f"file:{source.resolve()}?mode=ro", uri=True) as connection:
+            feeds = pd.read_sql_query("SELECT * FROM podcasts", connection)
+    else:
+        feeds = pd.read_csv(source, low_memory=False)
     feeds["latest_episode"] = pd.to_datetime(
         feeds["newestItemPubdate"].replace(0, pd.NA), unit="s", utc=True
     )
@@ -30,9 +39,26 @@ def load_feeds(path: str) -> pd.DataFrame:
     return feeds
 
 
+def source_snapshot(feeds: pd.DataFrame, metadata_path: Path = SCOPE_METADATA_PATH) -> pd.Timestamp:
+    """Use the original-source reference saved when the complete scope was built.
+
+    A filtered scope need not itself contain an episode at the source's final
+    minute. Its activity windows must nevertheless use the unchanged source
+    snapshot, or boundary results would silently differ from the original DB.
+    Fixtures without scope metadata fall back to their latest valid episode.
+    """
+    if metadata_path.is_file():
+        details = json.loads(metadata_path.read_text())
+        return pd.Timestamp(details["source_snapshot_utc"])
+    return feeds["latest_episode"].max()
+
+
 def category_options(feeds: pd.DataFrame) -> list[str]:
-    values = pd.concat([feeds[column] for column in CATEGORY_COLUMNS])
-    return sorted(value for value in values.unique() if value)
+    # The source rows can have secondary categories outside the stated scope.
+    # Do not offer a control that the scoped source was not built to answer.
+    return [category for category in SUPPORTED_CATEGORIES if category in set(
+        pd.concat([feeds[column] for column in CATEGORY_COLUMNS]).unique()
+    )]
 
 
 def language_label(code: str) -> str:
@@ -55,6 +81,7 @@ def eligible_display_table(eligible: pd.DataFrame) -> pd.DataFrame:
     return eligible[
         [
             "title",
+            "description",
             *CATEGORY_COLUMNS,
             "latest_episode",
             "episode_count",
@@ -65,6 +92,7 @@ def eligible_display_table(eligible: pd.DataFrame) -> pd.DataFrame:
     ].rename(
         columns={
             "title": "Title",
+            "description": "Feed description (source text)",
             **category_labels,
             "latest_episode": "Latest episode (UTC)",
             "episode_count": "Episodes",
@@ -75,6 +103,45 @@ def eligible_display_table(eligible: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def parse_nonnegative_integer(value: str, label: str) -> tuple[int | None, str | None]:
+    """Accept only a whole, nonnegative value that the app can use exactly."""
+    cleaned = value.strip()
+    if not cleaned or not cleaned.isdecimal():
+        return None, f"{label} was not used. Enter a whole number that is zero or greater."
+    return int(cleaned), None
+
+
+def empty_result_message(
+    counts: dict[str, int],
+    category: str,
+    language_choice: str,
+    explicit_preference: str,
+    min_episodes: int,
+    min_discovery_score: int,
+) -> str:
+    """Name the first screening rule that leaves no feeds for the user to change."""
+    if counts["Active selected-language feeds"] == 0:
+        return f"No active {language_choice} feeds match the selected activity window."
+    if counts["Matching category"] == 0:
+        return f"No active {language_choice} feeds match the {category!r} category."
+    if counts["Meeting episode minimum"] == 0:
+        return (
+            f"No matching feeds have at least {min_episodes:,} episodes. "
+            "Lower the episode minimum to broaden the result."
+        )
+    if counts["After content filter"] == 0:
+        return (
+            f"No matching feeds meet the {explicit_preference!r} explicit-content preference. "
+            "Change that preference to broaden the result."
+        )
+    if counts["Meeting score minimum"] == 0:
+        return (
+            f"No matching feeds have a discovery score of at least {min_discovery_score:,}. "
+            "Lower the score minimum to broaden the result."
+        )
+    return "No feeds remain after duplicate-feed handling. Change a screening control to broaden the result."
+
+
 def screen_feeds(
     feeds: pd.DataFrame,
     category: str,
@@ -83,9 +150,11 @@ def screen_feeds(
     min_episodes: int,
     explicit_preference: str,
     min_discovery_score: int,
+    snapshot: pd.Timestamp | None = None,
 ) -> tuple[pd.DataFrame, dict[str, int], pd.Timestamp]:
     """Apply the project's stated screening rules and retain audit counts."""
-    snapshot = feeds["latest_episode"].max()
+    if snapshot is None:
+        snapshot = feeds["latest_episode"].max()
     active_start = snapshot - pd.Timedelta(int(days_active), unit="D")
     valid_date = feeds["latest_episode"].notna()
     if language.endswith(" (all variants)"):
@@ -129,7 +198,7 @@ def screen_feeds(
         kind="stable",
     )
     counts = {
-        "Loaded sample feeds": len(feeds),
+        "Loaded scope feeds": len(feeds),
         "Active selected-language feeds": len(active_language),
         "Matching category": len(matching_category),
         "Meeting episode minimum": len(enough_episodes),
@@ -161,6 +230,7 @@ st.title("Podcast Opportunity Explorer")
 st.caption("A transparent research-screening tool for iHeartMedia acquisition managers.")
 
 feeds = load_feeds(str(DATA_PATH))
+snapshot = source_snapshot(feeds)
 categories = category_options(feeds)
 default_index = categories.index("true crime") if "true crime" in categories else 0
 language_codes = sorted(language for language in feeds["language_normalized"].unique() if language)
@@ -182,21 +252,37 @@ with st.sidebar:
         )
         language = language_options[language_choice]
         days_active = st.selectbox("Active within", (30, 60, 90, 180), index=2, format_func=lambda n: f"{n} days")
-        min_episodes = st.number_input("Minimum episodes", min_value=0, max_value=5000, value=20, step=5)
+        min_episodes_text = st.text_input("Minimum episodes", value="20")
         explicit_preference = st.selectbox("Explicit-content preference", ("Any", "Explicit only", "Not explicit only"))
-        min_discovery_score = st.number_input("Minimum discovery score", min_value=0, max_value=100, value=0, step=1)
+        min_discovery_score_text = st.text_input("Minimum discovery score", value="0")
         st.form_submit_button("Search feeds", type="primary", use_container_width=True)
+
+min_episodes, episode_error = parse_nonnegative_integer(min_episodes_text, "Minimum episodes")
+min_discovery_score, score_error = parse_nonnegative_integer(
+    min_discovery_score_text, "Minimum discovery score"
+)
+if episode_error or score_error:
+    st.error(" ".join(error for error in (episode_error, score_error) if error))
+    st.stop()
 
 eligible, counts, snapshot = screen_feeds(
     feeds,
     category,
     language,
     days_active,
-    int(min_episodes),
+    min_episodes,
     explicit_preference,
-    int(min_discovery_score),
+    min_discovery_score,
+    snapshot,
 )
-st.caption(f"Source snapshot: latest valid episode in this 6,000-feed sample, {snapshot.date():%B %-d, %Y}.")
+st.caption(
+    f"Source snapshot: reference timestamp recorded from the original source, "
+    f"{snapshot.date():%B %-d, %Y}."
+)
+st.caption(
+    f"Applied controls: at least {min_episodes:,} episodes; discovery score at least "
+    f"{min_discovery_score:,}; explicit-content preference: {explicit_preference}."
+)
 
 stages = list(counts.items())
 for row in (stages[:3], stages[3:]):
@@ -210,8 +296,22 @@ st.write(
 )
 
 if eligible.empty:
-    st.info("No feeds in the sample meet these settings. Try a wider activity window, a lower episode minimum, or another category.")
+    st.info(
+        empty_result_message(
+            counts,
+            category,
+            language_choice,
+            explicit_preference,
+            min_episodes,
+            min_discovery_score,
+        )
+    )
 else:
+    if len(eligible) < 5:
+        st.warning(
+            f"Small result set: only {len(eligible)} feed(s) meet these settings. "
+            "A few records can change this list, so use it as leads for review rather than a ranking."
+        )
     table = eligible_display_table(eligible)
     st.dataframe(table, use_container_width=True, hide_index=True)
 
@@ -219,12 +319,13 @@ with st.expander("Definitions and limits", expanded=True):
     st.markdown(
         f"""
         - **One row** is one crawled podcast feed, not necessarily one unique show.
-        - **Active** means its latest nonzero episode timestamp is within the selected window before the sample's latest valid timestamp ({snapshot.date():%Y-%m-%d}), not necessarily active today.
+        - **Scope:** this app searches every eligible feed in the downloaded Podcast Index source for its stated scope only: English or Spanish language variants and the True Crime, Kids, Health, and Music categories. It does not claim to search other languages or categories.
+        - **Active** means its latest nonzero episode timestamp is within the selected window before the original source snapshot ({snapshot.date():%Y-%m-%d}), not necessarily active today.
         - **Language** and **category** are self-declared feed metadata; category is a match in category fields 1–8.
         - **Language choices:** “all variants” includes the base language and its regional/script tags (for example, Spanish includes es, es-mx and es-es). A choice with a specific tag matches only that tag. Language tags do not establish audience location.
         - Repeated nonblank Podcast GUIDs are deduplicated by retaining the first feed; blank GUIDs remain because they cannot be reliably deduplicated.
         - The discovery score is a Podcast Index discovery signal. It is **not** audience size, downloads, revenue, ownership, rights, brand safety, or acquisition value.
         - Shortlisted feeds still require audience, rights, ownership, editorial, commercial, and brand-safety review before any partnership decision.
-        - This public demonstration uses a 6,000-row course sample, not the full Podcast Index catalog.
+        - The scope contains rows extracted from the original Podcast Index database, not a random sample. It includes every row that the app's supported settings can return; a promising feed outside this language/category scope cannot appear.
         """
     )

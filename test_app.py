@@ -4,7 +4,7 @@ from validate_current_mvp import current_functions
 
 # Importing app.py runs its UI during collection and contaminates AppTest.
 # Load the real calculation definitions without starting the Streamlit form.
-_, screen_feeds, eligible_display_table = current_functions(include_display=True)
+_, screen_feeds, eligible_display_table, _, _ = current_functions(include_display=True)
 
 
 def test_screening_keeps_blank_guid_and_removes_repeat_guid() -> None:
@@ -39,6 +39,7 @@ def test_eligible_display_table_shows_all_source_category_fields() -> None:
             "host": ["example.com"],
             "discovery_score": [4],
             "explicit": [0],
+            "description": ["A source description of this feed."],
         }
     )
 
@@ -46,6 +47,7 @@ def test_eligible_display_table_shows_all_source_category_fields() -> None:
 
     assert list(table.columns) == [
         "Title",
+        "Feed description (source text)",
         "Primary category",
         "Secondary category 1",
         "Secondary category 2",
@@ -60,4 +62,5 @@ def test_eligible_display_table_shows_all_source_category_fields() -> None:
         "Discovery score",
         "Explicit flag",
     ]
+    assert table.loc[0, "Feed description (source text)"] == "A source description of this feed."
     assert table.loc[0, "Secondary category 2"] == "true crime"

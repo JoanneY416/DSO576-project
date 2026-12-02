@@ -5,6 +5,7 @@ import hashlib
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import sqlite3
 
 import pandas as pd
 
@@ -18,18 +19,25 @@ def current_functions(include_display=False):
     definitions = []
     for node in tree.body:
         if isinstance(node, ast.FunctionDef) and node.name in {
-            "load_feeds", "screen_feeds", "language_label", "eligible_display_table"
+            "load_feeds", "screen_feeds", "language_label", "eligible_display_table",
+            "parse_nonnegative_integer", "empty_result_message",
         }:
             node.decorator_list = []
             definitions.append(node)
     from babel import Locale
     from babel.core import UnknownLocaleError
-    scope = {"pd": pd, "Locale": Locale, "UnknownLocaleError": UnknownLocaleError,
+    scope = {"pd": pd, "Path": Path, "sqlite3": sqlite3, "Locale": Locale, "UnknownLocaleError": UnknownLocaleError,
              "CATEGORY_COLUMNS": [f"category{i}" for i in range(1, 9)]}
     exec(compile(ast.Module(body=definitions, type_ignores=[]), "app.py", "exec"), scope)
     functions = (scope["load_feeds"], scope["screen_feeds"])
     if include_display:
-        return (*functions, scope["eligible_display_table"])
+        return (
+            functions[0],
+            functions[1],
+            scope["eligible_display_table"],
+            scope["parse_nonnegative_integer"],
+            scope["empty_result_message"],
+        )
     return functions
 
 

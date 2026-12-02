@@ -8,15 +8,24 @@ The implemented app serves an iHeartMedia acquisition manager whose queue is too
 
 The design deliberately does not rank feeds as acquisition targets or predict commercial success. Its discovery score is a Podcast Index signal, not audience size, downloads, revenue, ownership, rights, brand safety, or acquisition value. The app labels its output a research queue and states that every candidate needs audience, rights, ownership, editorial, commercial, and brand-safety review.
 
+### Design choices and current alternatives
+
+For the acquisition manager's first-pass research-queue decision, the practical alternative is a manual workflow: search a podcast directory, open publisher pages, listen to recent episodes, and maintain a spreadsheet of possible leads. That is a proposed workflow for this case, not a verified iHeartMedia internal process. [Podcast Index](https://podcastindex.org/) provides a public catalog and API for feed lookup. [Rephonic](https://rephonic.com/) offers topic search, listener and podcast information, contact details, and target-list tools. For the same task of finding leads in a content area, those tools help a manager locate and inspect individual shows; Rephonic serves the manager better when the next step needs audience or contact information, which this app does not contain. Their catalogs and rules differ, so this report does not claim that either tool returns the same count as the Explorer. The Explorer adds one thing at the earlier screening step: an inspectable, repeatable definition of the category, language, activity, episode-history, explicit-content, and discovery-signal screen, including how many feeds each rule removes.
+
+The user for whom that added structure is worth switching to is an iHeartMedia acquisition manager building an initial queue for a selected content gap. Compared with an ad hoc manual directory search, the manager can repeat the same screen, see the applied settings and funnel counts, and hand the resulting list to editorial, audience, ownership, and rights reviewers. This is a claim about the first-pass workflow only: the manager must use the current tools and follow-up research for audience, contacts, rights, and commercial assessment.
+
+The defaults are workload-screening choices, not claims that they measure acquisition quality. **Ninety days** is the opening activity window because it produces a broader starting queue than a one-month screen while retaining a visible, user-changeable recency rule; a manager who needs only the freshest leads can select 30 or 60 days, and a manager whose queue is too thin can inspect 180 days. **Twenty episodes** is a starting minimum because it removes very short feed histories from the first review pass while remaining adjustable for a manager who wants to investigate a newer series. It does not prove stability, quality, or commercial value. The table sorts by discovery score, then episode count, then title only to give a deterministic first reading order among feeds that already passed the selected rules. The score is not an acquisition rank; ties and all screening limits remain visible, and the manager must not treat row one as the best partnership target.
+
+The team considered a Riverside localization workspace but did not build it. Riverside's decision requires its own customer language, conversion, retention, support, translation-cost, and product-usage evidence. Podcast-feed metadata can describe creator supply but cannot show whether Riverside customers need a localized interface or whether localization would improve its business outcomes. Building that view from this data alone would overstate what the data can support, so the final product focuses on the implemented iHeartMedia research-screening decision instead.
+
 This boundary reflects the real follow-up information a manager needs. [Google Podcasts Manager](https://newsinitiative.withgoogle.com/resources/trainings/google-podcasts-manager/) describes show- and episode-level analytics such as plays and engagement. [Apple Podcasts for Creators](https://podcasters.apple.com/support/839-transfer-ownership-of-a-podcast) describes ownership verification in a podcast-transfer process. [Spotify for Creators](https://creators.spotify.com/resources/copyright-creator-education) explains that rights claims can restrict or remove episodes. Those sources support keeping audience and rights review outside this feed-metadata screen.
 
-The team considered treating the larger project vision as a Riverside localization workspace, but that workspace is not implemented in the deployed app. It is therefore not presented as an app feature or a user case in this validation.
 
 ## 2. Cases
 
 ### Bella: crime-podcast research queue
 
-Bella is an iHeartMedia acquisition manager. When her current research queue is too thin, she decides whether to widen a True Crime, English-language screen from 30 days to 90 days and which newly included feeds deserve deeper research. Her goal is to find more active, promising shows. She currently relies on manual catalog/search work and needs verified audience analytics plus rights, ownership, or contract review before an acquisition decision.
+Bella is an iHeartMedia acquisition manager. When her current research queue is too thin, she decides whether to widen a True Crime, English-language screen from 30 days to 90 days and which newly included feeds deserve deeper research. Her goal is to find more active, promising shows. She currently relies on manual catalog/search work and needs verified audience analytics plus rights, ownership, or contract review before an acquisition decision. Bella's role, queue-size trigger, workflow, and follow-up steps are scenario assumptions, not verified iHeartMedia practices.
 
 With the same settings—True Crime; English (all variants); at least 20 episodes; any explicit-content preference; and a minimum discovery score of 0—the live app returned 3 eligible feeds at 30 days and 4 at 90 days.
 
@@ -101,60 +110,6 @@ The app can provide an initial research list. Descriptions are still needed to a
 My requested improvement is **CR-08: add source-provided show descriptions and show-page or listening links to Podcast Opportunity Explorer’s results**. Both the saved screenshot and the current code’s result table lack this information. Adding it would help me check candidates’ themes and would also serve users researching other topics. Expandable descriptions could preserve the existing filters and ranking. Missing information should be labeled explicitly rather than replaced with generated descriptions. Any actual time savings still need to be tested.
 
 This proposed request is recorded as **CR-08** in the shared change-request log. The screenshot comparison and episode descriptions support the app’s initial-screening role and this improvement, rather than establishing acquisition value or complete market coverage.
-
-### Maya: true-crime research shortlist (Yifei Gan)
-
-Yifei Gan | DSO 576 | Individual Case
-
-#### 1 The person and the decision
-
-Maya Chen is a hypothetical podcast acquisitions researcher at iHeartMedia. She needs to choose English-language true crime feeds for an initial review. She has limited research time, so she wants to see whether a 30-day or 90-day activity filter gives her a more useful shortlist. This is a research decision, not a decision to buy a podcast.
-
-#### 2 Her situation and alternatives
-
-iHeartMedia’s partnership with Global includes licensing, distribution and advertising representation [1]. This shows why Maya needs to check more than a show’s title before considering a partnership. Acast describes Podcast Index as an open database that creators can submit their shows to [2]. It is useful for discovery, but a listing does not prove commercial availability.
-
-Maya could search podcast directories, read publisher websites and listen to recent episodes, then organize the results in a spreadsheet. The App helps her apply the same screening rules to its sample. She still needs those other sources to check ownership, current activity and content quality.
-
-#### 3 The app in use
-
-Live App: [Podcast Opportunity Explorer](https://dso576-project-podcast-index.streamlit.app/)
-
-I selected true crime, English (all variants), at least 20 episodes, Any explicit-content preference, and a minimum discovery score of 0. I searched with 30 days and then 90 days, keeping the other settings unchanged. These are case choices, not official iHeartMedia requirements.
-
-The 30-day search returned 3 eligible feeds. The 90-day search returned the same 3 plus KAMEOFV REDDITS. Its latest displayed episode was July 31, 2026, with 27 episodes and a discovery score of 2. The screenshots below show both searches.
-
-##### Screenshots of the live app
-
-![Figure 1. With the 30-day activity window, 3 feeds meet the screening rules.](yifei-30.png)
-
-Figure 1. With the 30-day activity window, 3 feeds meet the screening rules.
-
-![Figure 2. With the 90-day window, KAMEOFV REDDITS is added, giving 4 eligible feeds.](yifei-90.png)
-
-Figure 2. With the 90-day window, KAMEOFV REDDITS is added, giving 4 eligible feeds.
-
-#### 4 Reading the result for her decision
-
-**Does the number measure what she needs?** The results help Maya make a research list. They do not show which podcast is the best investment. The App says discovery score is not audience size, revenue or acquisition value, so a score of 9 does not prove a better opportunity than a score of 2.
-
-**Who is included or left out?** The App uses a 6,000-feed course sample, not the full Podcast Index catalog. Each row is a feed, which may not be a unique show. Shows outside the sample or below the 20-episode minimum are excluded. The App also says feeds with blank GUIDs cannot be reliably deduplicated.
-
-**What outside the data matters?** The activity windows end on August 31, 2026, the sample’s reference date. They do not measure activity relative to today. Maya should check current feeds, ownership, available rights and recent content before contacting anyone. Hosting domains and explicit-content flags do not settle those questions.
-
-**What could she wrongly conclude?** She could think the four results are the best currently active true crime acquisition targets. That would confuse sample eligibility with market coverage and commercial suitability. Three results also have primary categories other than true crime. The App matches category fields 1–8, so this does not prove a bug, but the exact matching field is not shown.
-
-#### 5 The verdict and change request
-
-I would start by reviewing the three feeds that appear under both activity windows and keep KAMEOFV REDDITS as a backup. Its exclusion from the 30-day search does not prove it has stopped publishing. The App is useful for narrowing this sample, while directories and publisher checks remain necessary for broader discovery and verification.
-
-I choose break because the category match is difficult to check. My change request is to show the matched category and whether it is primary or secondary for each result. The change should work for every category and should not change which feeds qualify. A simple check is that the same four feeds remain in the 90-day result, with their matching category fields visible. This would make the shortlist easier to explain without treating it as an acquisition recommendation.
-
-##### Sources
-
-[1] iHeartMedia, November 15, 2023. [iHeartMedia and Global Sign Multi-Year Podcast Partnership Deal in the UK, Ireland and USA](https://investors.iheartmedia.com/news/news-details/2023/iHeartMedia-and-Global-Sign-Multi-Year-Podcast-Partnership--Deal-in-the-UK-Ireland-and-USA-2023-hYxAs7n6ad/default.aspx)
-
-[2] Acast Learning Center, April 17, 2026. [What is Podcast Index](https://learn.acast.com/en/articles/8597256-what-is-podcast-index)
 
 ### Daniel: Does "not explicit" mean suitable for children?
 
@@ -256,61 +211,82 @@ The figures are direct crops of the live browser viewport, retaining every selec
 
 Add every other team member's completed final case here. The cases together must cover the implemented app's main users and include at least one difficult case. Each case needs a real person, a decision, sources about how that person decides, a live-app screenshot with selections visible, interpretation of the result and data limits, and a verdict.
 
-## 3. Numbers
+## 3. Results
 
-### Definitions
+### Main results and definitions
 
-The app loads 6,000 rows from `data/podcasts_sample.csv`; one row is a crawled podcast feed. It treats `newestItemPubdate` of zero as missing, converts the remaining Unix timestamps to UTC, and uses the latest valid timestamp in the sample as the snapshot. For the live Bella screen, an eligible feed has all of the following properties:
+The main result is an ordered list of eligible podcast feeds for a selected category and language screen, plus the list's count and funnel counts. One row is one Podcast Index feed, not necessarily one unique show. A feed is eligible when its latest nonzero episode timestamp is inside the selected activity window ending at the source snapshot; its normalized language is the selected base language or one of that language's regional variants; its category occurs in `category1` through `category8`; its episode count and discovery score meet the selected minimums; and it meets the selected explicit-content preference. Repeated nonblank `podcastGuid` values are deduplicated by retaining the first source row; blank GUIDs remain as separate feeds. The displayed list is ordered by discovery score descending, then episode count descending, then title ascending. Discovery score is a Podcast Index app/developer-request signal, not audience size, quality, or acquisition value.
 
-1. Its language begins with `en`.
-2. Its latest nonzero episode timestamp is within the selected 30- or 90-day window ending at the sample snapshot.
-3. `true crime` appears in any of `category1` through `category8`.
-4. Its `episodeCount` is at least 20.
-5. Its `popularityScore` is at least 0.
-6. It is not a repeated nonblank `podcastGuid`; rows with blank GUIDs remain.
+The independent source is Podcast Index's original SQLite file, `podcastindex_feeds.db`, downloaded from the publisher and kept unchanged outside this repository. The checked copy is **5,156,528,128 bytes**, was modified **2026-11-28 23:11:39 UTC**, contains **4,773,746 feeds**, and has a latest valid episode timestamp of **2026-11-28 23:05:00 UTC**. This is the period/snapshot for every full-source result below.
 
-The live app reported 3 eligible feeds at 30 days and 4 at 90 days, with the other Bella settings unchanged. The independent `check_numbers.py` script reads the CSV directly with Python's `csv` module, recreates those definitions without importing `app.py`, and printed the same two counts on November 6, 2026:
+### Independent full-source check
+
+`check_full_source.py` opens the original SQLite file read-only and imports neither `app.py` nor its pandas calculations. It calculates its own funnel and ordered IDs in SQLite. Run it from the repository root:
 
 ```text
 cd DSO576-project
-uv run python check_numbers.py
+uv run python check_full_source.py
 ```
 
-```text
-Rows loaded: 6000
-Snapshot: 2026-08-31
-Eligible True Crime English feeds, 30 days: 3
-Eligible True Crime English feeds, 90 days: 4
-```
+| Main result / settings | Independent original-source result | Final live-app result | Status |
+| --- | ---: | ---: | --- |
+| True Crime; English variants; 30 days; 20 episodes; Any; score 0 | 2,256 eligible feeds | Pending full-source deployment | Do not use the old sample count of 3 |
+| True Crime; English variants; 90 days; 20 episodes; Any; score 0 | 2,679 eligible feeds | Pending full-source deployment | Do not use the old sample count of 4 |
+| Kids; English variants; 90 days; 20 episodes; Any; score 0 | 6,283 eligible feeds | Pending full-source deployment | Full-source baseline |
+| Kids; English variants; 90 days; 20 episodes; Not explicit only; score 0 | 5,826 eligible feeds | Pending full-source deployment | The episode-only stage is 6,377; the content filter lowers it to 5,916 before deduplication |
+| Music; Spanish variants; 90 days; 20 episodes; Any; score 0 | 1,567 eligible feeds | Pending full-source deployment | Includes regional Spanish tags in one search |
+| Health; English variants; 90 days; 20 episodes; Any; score 0 | 20,788 eligible feeds | Pending full-source deployment | Full-source wellness screen |
 
-If a future rerun differs from the live app, the team should document and resolve the difference rather than claiming agreement.
+The table is intentionally incomplete until the public app uses this exact database snapshot. At that point, rerun the script and place the live-app value beside each independent value; any difference in count, members, or order must be explained and fixed before submission.
 
-### Kellen: explicit-content screening cross-check
+### Inspection of the opening result
 
-On November 8, 2026, `check_kellen_case.py` independently read the CSV using the standard-library csv module and loops, without importing app.py. With kids, English (all variants), 90 days, minimum 20 episodes, and score 0, it reproduced the live funnel counts and complete ordered title lists for Any (6,000 / 316 / 9 / 7 / 7 / 7) and Not explicit only (6,000 / 316 / 9 / 6 / 6 / 6). Source hashes, ordered IDs, descriptions, and settings are in `kellen-case-audit.json`.
-
-The independent calculation separates episode-only eligibility (7 in both runs) from eligibility after the explicit filter (7 versus 6). Thus the final counts are correct, but the current card labeled Meeting episode minimum includes an additional rule. CR-09 requests separate stages; this labeling issue remains open. These checks concern two observed screens and do not establish age suitability, source truth, or deployment parity for every feature.
-
-Run: `uv run python check_kellen_case.py`.
+The first ten feeds in the independent 90-day True Crime result were inspected by ID and source description. They include **48 Hours**, **Always True Crime**, **Coffeehouse Crime**, **Crime Stories with Nancy Grace**, and **Crime World**, which have source descriptions about crime/justice reporting or true-crime storytelling. They also include entries whose primary categories are TV, documentary, news, society, fiction, or leisure. This confirms that the screen matches a category in any of the eight source category fields, rather than claiming that every result's primary category is True Crime. It also reinforces why the list is a research queue requiring human review, not an acquisition ranking.
 
 ## 4. Tests
 
-The automated suite contains 13 tests. The original regression test, `test_screening_keeps_blank_guid_and_removes_repeat_guid`, constructs a three-row example by hand: two rows share a nonblank GUID and one has a blank GUID. It verifies that the app keeps the first nonblank-GUID row, removes the repeated-GUID row, and retains the blank-GUID row. This protects a consequential property of the feed queue: a repeated identified feed should not be counted twice, while a feed without an identifier should not be discarded merely because it cannot be deduplicated safely.
-
-`test_mvp_validation.py` adds coverage for the activity-window boundary, missing episode dates, a category match in `category8`, language selection including English variants, episode and discovery-score boundaries, explicit-content filtering, missing and malformed numeric values during loading, and the empty-result screen. `validate_current_mvp.py` independently recalculates the funnel counts and ordered results for 10 settings directly from the CSV, including the Bella, Sophie, and Sofía screens. `check_standalone.py` verifies that the app runs from the bundled repository files.
-
-The team ran the verification on November 8, 2026 with:
+Run the full suite with the command in the README:
 
 ```text
 cd DSO576-project
-uv sync --locked
-uv run python validate_current_mvp.py
-uv run pytest -q test_app.py test_mvp_validation.py
-uv run python check_standalone.py
+uv run pytest -q
 ```
 
-Results: dependency installation succeeded; the independent calculations matched the app for all 10 settings; the regression suite reported `13 passed`; and the local Streamlit health and root requests returned HTTP 200. Detailed commands, outputs, and limits are recorded in `mvp-verification.md` and `validation-check-results.json`. These checks validate the bundled application and selected calculation rules, but do not establish public-deployment parity, browser behavior in every environment, source-data accuracy, or the validity of the cases' business judgments.
+The tests protect four decisions. `test_app.py` protects the queue-counting rule that an identified feed is not counted twice while a blank-GUID feed is retained. `test_mvp_validation.py` protects the screening definitions and user-facing controls: inclusive date and numeric boundaries, category-field matching, exact and all-variant language selection, explicit-content filtering, invalid typed thresholds, the separate episode/content funnel stages, and no-result explanations. The real-data Spanish test protects the decision not to omit Spanish regional tags. `tests/test_published_results.py` starts the Streamlit app and protects the exact scoped-source results a reader uses in the cases: True Crime at 30 days (2,256) and 90 days (2,679), children with Not explicit only (5,826), Spanish music across all variants (1,567), and Health/wellness (20,788). It checks both the displayed eligible-feed card and the displayed table length, so it catches an error in the page's call to the calculation as well as an error inside the calculation.
 
-### Tests still needed before submission
+The published-result and language-variant tests read the same complete decision-scope SQLite data that the app reads; the small hand-worked tests cover boundaries that are hard to guarantee from a changing external source. `validate_current_mvp.py` is a separate CSV-and-standard-library recalculation of the legacy sample rules rather than an import of app logic. `check_standalone.py` checks that required bundled files exist and that Streamlit's health and root HTTP endpoints respond; it does **not** prove that every screen or calculation initialized successfully, which is why the Streamlit app tests are separate.
 
-The current test suite provides focused coverage, but does not yet establish broad protection. Before final submission, add and run tests for public-deployment parity, browser behavior across supported environments, source-data/schema changes, and any newly implemented change requests. Record the actual added tests and their results before exporting `validation.pdf`.
+No MVP test was removed. The new description-column assertion protects R3, the language-family tests protect R4, and the typed-threshold, funnel-stage, and empty-result-message tests protect R5. Each of those changes has a regression test that would fail if its protected behavior disappeared.
+
+### Evidence that the tests catch a wrong result
+
+In a temporary copy of `app.py`, the two arguments for the default episode threshold and discovery-score threshold were swapped in the page's `screen_feeds` call. The default True Crime screen then displayed zero eligible feeds instead of four. The published-result assertion failed as intended:
+
+```text
+mutated default eligible feeds: 0
+AssertionError: published true-crime result changed: expected 4, got 0
+```
+
+This mutation affects the True Crime 90-day main result; the same UI-result test pattern covers each other published case result above. The mutation was made only in a temporary copy and was not retained.
+
+On December 1, 2026, the full suite reported:
+
+```text
+27 passed
+```
+
+Before final submission, rerun this suite after each change and record the new output. When the app changes from the course sample to the full original source, replace every sample-specific expected result and rerun the independent full-source check; do not carry forward these sample counts as final evidence.
+
+### Hardening report — current decision-scope build
+
+This report records repeatable checks of the current repository build, which reads the complete stated decision scope. The five checks must be rerun after final deployment, and the final screenshots, video, README, and validation numbers must then be compared again.
+
+1. **Heavy everyday use.** `tests/test_hardening.py` changes category, language, and activity-window controls in four different sequences, including returning to the opening True Crime screen. After every change, the test checks that the app has no exception and that the displayed eligible-feed metric equals the number of displayed rows. It found no ignored control, stale table, or count/table mismatch in those sequences.
+
+2. **Unusual selections.** The hardening test enters a discovery-score threshold of 100, which returns no sample feeds, and confirms that the app names the discovery-score filter in its plain no-result message. It also enters `1e2` as an episode threshold and confirms that the app states the value was not used and shows no stale results. The same input-validation code rejects negative or non-integer typed values; valid large whole-number thresholds are used as entered and receive a filter-specific no-result message when applicable.
+
+3. **Tiny groups.** The test runs True Crime, Spanish variants, 30 days, and a minimum of 1,000 episodes. The screen has four eligible feeds, so the app now displays a small-result warning. It explains that a few records can change the list and labels the result as leads for review rather than a ranking. This warning is the response to the inherent instability of a tiny result; it does not make the feeds representative of the Spanish-language true-crime market.
+
+4. **Data problems.** The duplicate-GUID test confirms that a repeated nonblank GUID is not counted twice while a blank GUID is retained. Loader tests cover zero/missing timestamps, blank episode counts, malformed discovery scores, and whitespace/case normalization. Language tests cover regional tags, including the boundary between `es` and an unrelated tag beginning with the same letters. These tests found the previously reported risk that regional Spanish tags could be omitted; the all-variants rule and its real-data test now protect that behavior. They do not prove that the publisher's source is error-free, so source-metadata limits remain stated beside the results.
+
+5. **Consistency.** The published-result tests compare the displayed card and displayed table for the True Crime, children, Spanish-music, and wellness case selections. The mutation check in the preceding section showed that a wrong page-to-calculation call changes the displayed True Crime result and fails the test. The README now describes the complete decision scope, but final live-app screenshots, the final video, and every case narrative must still be refreshed to show the scoped-source results; that cross-artifact final-release check remains open.

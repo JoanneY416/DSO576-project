@@ -2,7 +2,7 @@
 
 ## What it is
 
-Podcast Opportunity Explorer is a transparent screening tool for iHeartMedia content-acquisition managers. It helps them make an initial research queue of active podcast feeds that match a category, language, episode-history, explicit-content, and discovery-score screen. This matters because researchers have limited time and need a reproducible way to identify feeds for deeper review.
+Podcast Opportunity Explorer is a transparent screening tool for iHeartMedia content-acquisition managers. It helps them make an initial research queue of active podcast feeds that match a category, language, episode-history, explicit-content, and discovery-score screen. The stated scope is English and Spanish language variants in the True Crime, Kids, Health, and Music categories. This matters because researchers have limited time and need a reproducible way to identify feeds for deeper review.
 
 The app is a screening tool, not an acquisition recommendation. It does not measure audience size, revenue, ownership, rights, brand safety, or deal value. Every shortlisted feed still needs verified audience analytics plus editorial, commercial, ownership, and rights review.
 
@@ -18,9 +18,9 @@ The team tested the link in an incognito browser window. Before submitting, test
 
 ## Data
 
-The live app uses `data/podcasts_sample.csv`, a 6,000-row course sample from Podcast Index rather than the full Podcast Index catalog. It therefore reports results only for feeds represented in that sample; a promising feed absent from the sample cannot appear in its queue. Each row is a crawled podcast feed, not necessarily a unique show.
+The app uses `data/podcastindex_decision_scope.db`, a 68,445-row SQLite scope built from the original Podcast Index database downloaded on November 28, 2026. It includes every source row that the app's supported settings can return: English or Spanish variants, one of the four supported categories, a valid latest-episode timestamp inside the broadest available 180-day window, discovery score at least zero, and any episode count or explicit flag. It is therefore complete for the app's stated scope, but it does not search other languages or categories. Each row is a crawled podcast feed, not necessarily a unique show.
 
-The sample's activity reference date is **August 31, 2026** (latest nonzero episode timestamp: **23:21:02 UTC**). The app defines activity from that timestamp, so "active within 90 days" means the 90 days before the sample reference, not the 90 days before today. A feed is active when its latest episode falls within the selected window before that snapshot date. Language and category are self-declared feed metadata, and repeated nonblank Podcast GUIDs are deduplicated. Blank GUIDs remain because they cannot be deduplicated safely.
+The scope's activity reference date is **November 28, 2026** (latest nonzero episode timestamp: **23:05:00 UTC**). The app defines activity from that timestamp, so "active within 90 days" means the 90 days before the scope reference, not the 90 days before today. A feed is active when its latest episode falls within the selected window before that snapshot date. Language and category are self-declared feed metadata, and repeated nonblank Podcast GUIDs are deduplicated. Blank GUIDs remain because they cannot be deduplicated safely.
 
 ## Run on a laptop
 
@@ -32,16 +32,30 @@ uv sync
 uv run streamlit run app.py
 ```
 
-To independently check the two documented default-screen counts:
+To independently check every documented main result against the original full source:
 
 ```text
 cd DSO576-project
-uv run python check_numbers.py
+uv run python check_full_source.py
+```
+
+## Run the tests
+
+Run the full regression suite, including tests that exercise the displayed app
+results for the documented True Crime, children, Spanish-music, and wellness
+cases:
+
+```text
+cd DSO576-project
+uv run pytest -q
 ```
 
 ## Project files
 
 - `app.py` — Streamlit app and screening rules.
-- `test_app.py` — automated regression test for duplicate GUID handling.
-- `check_numbers.py` — independent CSV-based count check used in the validation.
+- `test_app.py`, `test_mvp_validation.py`, and `tests/` — automated regression
+  tests for screening rules, input handling, language variants, and the
+  published case results.
+- `check_full_source.py` — independent SQLite-based check against the original Podcast Index database.
+- `build_decision_scope.py` — reproducibly rebuilds the complete decision-scope database from the original source.
 - `validation.md` — the working source for `validation.pdf`.

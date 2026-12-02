@@ -47,7 +47,21 @@ def test_language_selection():
     rows["latest_episode"] = pd.to_datetime(["2026-01-31"] * 4, utc=True)
     rows["language_normalized"] = ["en", "en-us", "es", "es-mx"]
     assert set(screen(rows, language="English (all variants)")[0].title) == {"Latest", "Boundary"}
+    assert set(screen(rows, language="Spanish (all variants)")[0].title) == {"Old", "Missing date"}
     assert screen(rows)[0].title.tolist() == ["Old"]
+
+
+def test_spanish_all_variants_music_case_uses_the_real_app_data():
+    load, screen_data = current_functions()
+    feeds = load(str(ROOT / "data/podcasts_sample.csv"))
+
+    eligible, counts, _ = screen_data(
+        feeds, "music", "Spanish (all variants)", 90, 20, "Any", 0
+    )
+
+    assert counts["Eligible feeds"] == 3
+    assert set(eligible["language_normalized"]) == {"es", "es-es", "es-mx"}
+    assert set(eligible["id"]) == {162399, 7968722, 7704755}
 
 
 def test_loader_zero_and_missing_numeric_values(tmp_path):
@@ -69,11 +83,11 @@ def test_empty_result_ui():
     code = '''from streamlit.testing.v1 import AppTest
 app = AppTest.from_file("app.py", default_timeout=60).run()
 assert not app.exception
-next(w for w in app.number_input if w.label == "Minimum episodes").set_value(5000)
+next(w for w in app.text_input if w.label == "Minimum episodes").set_value("5000")
 next(w for w in app.button if w.label == "Search feeds").click()
 app.run()
 assert not app.exception
-assert any("No feeds in the sample" in item.value for item in app.info)
+assert any("at least 5,000 episodes" in item.value for item in app.info)
 '''
     subprocess.run([sys.executable, "-c", code], check=True, cwd=ROOT, capture_output=True, text=True)
 
@@ -92,3 +106,28 @@ def test_kids_episode_and_content_tiles(preference, expected_ids):
     assert counts["After content filter"] == len(expected_ids)
     assert counts["Eligible feeds"] == len(expected_ids)
     assert eligible["id"].tolist() == expected_ids
+
+
+def test_noninteger_or_negative_control_is_not_used():
+    _, _, _, parse, _ = current_functions(include_display=True)
+    assert parse("1e2", "Minimum episodes") == (
+        None,
+        "Minimum episodes was not used. Enter a whole number that is zero or greater.",
+    )
+    assert parse("-5", "Minimum episodes") == (
+        None,
+        "Minimum episodes was not used. Enter a whole number that is zero or greater.",
+    )
+    assert parse("500", "Minimum discovery score") == (500, None)
+
+
+def test_empty_result_message_names_explicit_preference():
+    _, screen_data, _, _, message = current_functions(include_display=True)
+    feeds = fixture()
+    feeds["language_normalized"] = ["en"] * len(feeds)
+    feeds["latest_episode"] = pd.to_datetime(["2026-01-31"] * len(feeds), utc=True)
+    feeds["explicit"] = [0] * len(feeds)
+    _, counts, _ = screen_data(feeds, "music", "English (all variants)", 30, 0, "Explicit only", 0)
+    assert "Explicit only" in message(
+        counts, "music", "English (all variants)", "Explicit only", 0, 0
+    )

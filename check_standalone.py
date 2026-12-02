@@ -12,7 +12,13 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main():
-    required = ["app.py", "data/podcasts_sample.csv", "pyproject.toml", "uv.lock"]
+    required = [
+        "app.py",
+        "data/podcastindex_decision_scope.db",
+        "data/podcastindex_decision_scope.json",
+        "pyproject.toml",
+        "uv.lock",
+    ]
     for name in required:
         assert (ROOT / name).is_file(), name
     with socket.socket() as probe:

@@ -2,9 +2,11 @@
 data/
 downloads/
 
-# The small, versioned sample that powers the public demonstration is intentional.
+# Versioned data: the legacy sample and the complete, stated decision scope.
 !data/
 !data/podcasts_sample.csv
+!data/podcastindex_decision_scope.db
+!data/podcastindex_decision_scope.json
 
 # macOS metadata
 .DS_Store

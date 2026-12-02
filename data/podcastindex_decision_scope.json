@@ -1,0 +1,21 @@
+{
+  "source": "/Users/xiaoan/dso576/dataset_podcast-index/data/podcastindex_feeds.db",
+  "source_rows": 4773746,
+  "source_snapshot_utc": "2026-11-28T23:05:00+00:00",
+  "source_bytes": 5156528128,
+  "maximum_activity_days": 180,
+  "supported_language_bases": [
+    "en",
+    "es"
+  ],
+  "supported_categories": [
+    "true crime",
+    "kids",
+    "health",
+    "music"
+  ],
+  "minimum_discovery_score": 0,
+  "minimum_episodes": 0,
+  "scope_rows": 68445,
+  "scope_bytes": 97415168
+}
