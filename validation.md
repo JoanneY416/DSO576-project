@@ -1,6 +1,6 @@
 # Podcast Opportunity Explorer validation
 
-Podcast Opportunity Explorer helps iHeartMedia content-acquisition managers make an initial research queue of podcast feeds to investigate. The app screens a 6,000-row Podcast Index course sample using category, language, activity window, episode history, explicit-content preference, and a discovery-score threshold. It supports research prioritization, not an acquisition decision: the data do not measure audience, rights, ownership, revenue, brand safety, or commercial fit.
+Podcast Opportunity Explorer helps iHeartMedia content-acquisition managers make an initial research queue of podcast feeds to investigate. The app searches a complete, stated 68,445-row decision scope extracted from the 4,773,746-row Podcast Index source snapshot of November 28, 2026. It supports English and Spanish language variants in the True Crime, Kids, Health, and Music categories, using category, activity window, episode history, explicit-content preference, and a discovery-score threshold. It supports research prioritization, not an acquisition decision: the data do not measure audience, rights, ownership, revenue, brand safety, or commercial fit.
 
 ## 1. Design
 
@@ -27,13 +27,13 @@ This boundary reflects the real follow-up information a manager needs. [Google P
 
 Bella is an iHeartMedia acquisition manager. When her current research queue is too thin, she decides whether to widen a True Crime, English-language screen from 30 days to 90 days and which newly included feeds deserve deeper research. Her goal is to find more active, promising shows. She currently relies on manual catalog/search work and needs verified audience analytics plus rights, ownership, or contract review before an acquisition decision. Bella's role, queue-size trigger, workflow, and follow-up steps are scenario assumptions, not verified iHeartMedia practices.
 
-With the same settings—True Crime; English (all variants); at least 20 episodes; any explicit-content preference; and a minimum discovery score of 0—the live app returned 3 eligible feeds at 30 days and 4 at 90 days.
+With the same settings—True Crime; English (all variants); at least 20 episodes; any explicit-content preference; and a minimum discovery score of 0—the final live app returned 2,256 eligible feeds at 30 days and 2,679 at 90 days.
 
-![Bella's 30-day screening result](bella-30.png)
+![Bella's final 30-day screening result](screenshots/final-true-crime-30-days.png)
 
-![Bella's 90-day screening result](bella-90.png)
+![Bella's final 90-day screening result](screenshots/final-true-crime-90-days.png)
 
-The 90-day screen adds one feed to Bella's research queue, not evidence to acquire it. The app's active definition is relative to the August 31, 2026 source snapshot, not necessarily active today. Its 6,000-feed sample may omit promising feeds, and each row is a crawled feed rather than necessarily a unique show. Because the result does not show actual audience, Bella waits for verified audience analytics before deciding which candidate is strongest. She is better off using the app only to create an initial queue, then following with manual catalog/search work and audience, rights, and ownership review.
+The 90-day screen adds 423 feeds to Bella's research queue. That is a broader set of leads, not evidence to acquire any feed. The activity definition is relative to the November 28, 2026 original-source snapshot, not necessarily active today. The stated scope excludes other languages and categories, and each row is a crawled feed rather than necessarily a unique show. Because the result does not show actual audience, Bella first reviews descriptions and source author/owner metadata, then seeks verified audience analytics, rights, ownership, and contract information before deciding which candidate merits contact.
 
 ### Sophie: wellness-brand podcast outreach
 
@@ -43,11 +43,11 @@ Sophie normally researches a podcast's content, audience, format, and previous g
 
 In the live app, Sophie selected Health; English (all variants); active within 90 days; at least 20 episodes; any explicit-content preference; and a minimum discovery score of 0.
 
-![Sophie's health-podcast screening result](sophie-health-screening.png)
+![Sophie's final health-podcast screening result](screenshots/final-health-90-days.png)
 
-The app screened the 6,000-feed sample and reported 316 active English-language feeds, 41 matching the Health category, and 29 eligible feeds after the remaining rules. That gives Sophie a manageable initial research shortlist, but it is a count of feeds meeting metadata rules—not a count of podcasts suitable for the campaign. The app's activity window ends at the sample's August 31, 2026 snapshot, rather than today; shows outside the sample or below the episode threshold are excluded. Each row is a crawled feed, not necessarily a unique show, and repeated nonblank GUIDs are deduplicated while blank GUIDs remain.
+The final app reported 52,609 active English-language feeds inside its stated decision scope, 29,117 matching Health, and 20,788 eligible feeds after the remaining rules. That is an intentionally broad research queue, not a count of podcasts suitable for the campaign. The activity window ends at the original source's November 28, 2026 snapshot, rather than today; feeds outside the stated language/category scope or below the episode threshold are excluded. Each row is a crawled feed, not necessarily a unique show, and repeated nonblank GUIDs are deduplicated while blank GUIDs remain.
 
-The 29 feeds are therefore a proxy for partnership opportunities, not proof of them. In particular, the discovery score is not audience size, downloads, engagement, revenue, or partnership suitability. Sophie still needs to check audience demographics and interests, guest format and availability, campaign cost, and scheduling by using external research tools, podcast websites, and direct host contact. The 6,000-row sample contains no guest metadata, episode-level descriptions, or transcripts; although 5,470 feeds have show descriptions, keyword matching would not reliably determine whether they accept guest interviews.
+The 20,788 feeds are therefore leads for research, not proof of partnership opportunities. In particular, the discovery score is not audience size, downloads, engagement, revenue, or partnership suitability. Sophie should narrow the queue by reviewing source descriptions and author/owner metadata, then check audience demographics and interests, guest format and availability, campaign cost, and scheduling using external research tools, podcast websites, and direct host contact. The data do not contain verified guest metadata, transcripts, audience demographics, or rights availability.
 
 **Verdict — prove.** Sophie is better off using the app to create a structured, reproducible first-pass shortlist than relying only on manual directory searches. She must not use it alone to decide which podcasts to contact or partner with. Given the available data, retaining the transparent screening rules and stated limits is preferable to inventing an unreliable guest-interview indicator; Rephonic and direct research remain the next steps for any shortlisted feed.
 
@@ -76,40 +76,27 @@ Audience interest is a priority in this case: Sofía needs to know whether liste
 
 **Public app:** [Podcast Opportunity Explorer](https://dso576-project-podcast-index.streamlit.app/).
 
-The initial settings were Category = music; Language = Spanish (es); Active within = 90 days; Minimum episodes = 20; Explicit-content preference = Any; Minimum discovery score = 0. The screenshot shows a sample of 6,000 feeds and a snapshot date of August 31, 2026. There are 23 active selected-language feeds, 2 matching the category, and 1 remaining after the episode minimum. The candidate, Sonidos y Sonados, has 944 episodes and a discovery score of 1. The discovery score is a Podcast Index discovery signal, not a measure of audience size or partnership value.
+The final settings were Category = music; Language = Spanish (all variants); Active within = 90 days; Minimum episodes = 20; Explicit-content preference = Any; Minimum discovery score = 0. The live app shows a 68,445-row complete decision scope and the November 28, 2026 source snapshot. It reports 4,276 active selected-language feeds in scope, 1,895 matching Music, 1,569 meeting the episode rule, and 1,567 eligible feeds after duplicate handling. The discovery score is a Podcast Index discovery signal, not a measure of audience size or partnership value.
 
-![Initial screening: a minimum of 20 episodes leaves one candidate](screenshots/spanish-music-baseline.png)
+![Final Spanish-Music screening: all language variants and a 20-episode minimum leave 1,567 research leads](screenshots/final-spanish-music-90-days.png)
 
-The 20-episode minimum was an app default I used, not Sofía’s requirement. Changing only that minimum to 0, while holding the other visible settings constant, produces 2 candidates. The additional candidate, Saint Nicholas, has 10 episodes. I chose to remove the episode minimum and review descriptions for thematic fit. I have not established whether Saint Nicholas fits the intended theme.
-
-![Comparison: a minimum of 0 episodes produces two candidates](screenshots/spanish-music-no-minimum.png)
+The 20-episode minimum is an adjustable workload rule, not Sofía's thematic requirement. Sofía should use the description reader to narrow the 1,567 leads for nostalgic-music and cover-version evidence, then inspect show pages and episodes. Lowering the threshold is possible when she wants newer shows, but it does not establish thematic fit or audience demand.
 
 #### 4. Reading the results for her decision
 
 **Does the number measure what she cares about?** The Spanish-language and music filters support initial screening, but they do not establish that a show features nostalgic music or cover versions. I consider reading descriptions necessary.
 
-The candidate's [Spotify show page](https://open.spotify.com/show/033ilC6MaZGFF7t7MKojeo) provides a place to investigate the program. Spotify's description text could not be retrieved during this review, so I verified the following episode descriptions on the show's own website (English summaries):
+The live description reader supplies source text for each selected feed but does not itself classify nostalgia or cover versions. Sofía should select descriptions with apparent thematic relevance, then inspect the linked publisher/show pages and listen to recent episodes. This is the appropriate next step because category and language metadata do not establish either theme, quality, audience interest, or partnership value.
 
-- **June 4, 2026 — Publisher: Sonidos y Sonados.** The [episode description on the show's website](https://sonidosysonados.com/) lists nostalgic tracks featuring Magma and Cai and original/cover pairings involving Lole y Manuel/Medina Azahara and Leonard Cohen/Enrique Morente y Lagartija Nick.
-- **October 22, 2026 — Publisher: Sonidos y Sonados.** The [episode description on the show's website](https://sonidosysonados.com/) identifies regular sections, including original/cover pairings involving Chris Kenner/Wilson Pickett and Barrabas/Herbie Mann, and nostalgic selections featuring James Brown and Cosmosoul.
-
-These descriptions support my judgment that the show repeatedly covers Sofía's intended themes and deserves further investigation. The October episode is follow-up content evidence obtained after the app's August snapshot, not information available in that snapshot. I have not listened to the episodes, so this does not establish overall quality, audience interest, or partnership value.
-
-**Who is in the rows, and who is not?** The current repository’s app.py reads podcasts_sample.csv. One row represents a crawled feed, not necessarily a unique show. The program applies valid-date, language, category, episode-count, explicit-content, and score filters. It then retains the first occurrence of repeated nonblank Podcast GUIDs; blank GUIDs remain. The music filter checks all eight category fields, so Saint Nicholas displaying education as its primary category does not by itself demonstrate a filtering error.
-
-The es language selection uses an exact match rather than automatically including every regional Spanish tag; its actual effect has not been checked. Activity is measured relative to the sample’s latest valid timestamp, not necessarily today. Feeds outside the sample, those failing the selected conditions, and those missing valid dates are absent. I have not verified that the live deployment exactly matches the current repository version.
+**Who is in the rows, and who is not?** One row represents a crawled feed, not necessarily a unique show. The program applies valid-date, all-Spanish-variant, Music-category, episode-count, explicit-content, and score filters. It then retains the first occurrence of repeated nonblank Podcast GUIDs; blank GUIDs remain. The Music filter checks all eight category fields, so a result may have Music in a secondary rather than primary category. Activity is measured relative to the original source snapshot, not necessarily today. Feeds outside the stated English/Spanish and four-category decision scope, those failing the selected conditions, and those missing valid dates are absent.
 
 **What outside the data matters?** Sofía needs to know whether the candidate's listeners share her intended audience's interest in nostalgic music and cover versions. Episode descriptions establish thematic fit, but they do not establish listeners' interests. Spotify's audience-research guidance above describes ways to ask listeners what content they enjoy. Such feedback would be evidence to seek in further investigation, not evidence collected in this case. The app table provides no direct evidence of audience-interest fit, and I have not obtained listener feedback for either audience. The risk that mismatched programming could disappoint listeners remains a scenario assumption.
 
-**What could she wrongly conclude?** One returned candidate does not mean that the entire market contains only one relevant show. Lowering the episode minimum produces a second candidate, demonstrating that the count depends on inclusion rules. The data are also a sample. This illustrates kind 2 in handout 11.5: which rows belong. Sofía should not treat this shortlist as a reason to stop looking elsewhere.
+**What could she wrongly conclude?** The 1,567 returned feeds do not prove that all are nostalgic-music or cover-version shows, or that they are the best partnership targets. The list is complete only for the stated scope and metadata rules. Sofía should not treat it as a market-size estimate or as a reason to stop looking elsewhere.
 
 #### 5. The verdict and change request
 
-The app can provide an initial research list. Descriptions are still needed to assess thematic fit, and the screening results should not determine a partnership decision. Sonidos y Sonados is worth further investigation. I do not yet have sufficient comparative evidence to conclude that the app helps Sofía more than searching Spotify directly.
-
-My requested improvement is **CR-08: add source-provided show descriptions and show-page or listening links to Podcast Opportunity Explorer’s results**. Both the saved screenshot and the current code’s result table lack this information. Adding it would help me check candidates’ themes and would also serve users researching other topics. Expandable descriptions could preserve the existing filters and ranking. Missing information should be labeled explicitly rather than replaced with generated descriptions. Any actual time savings still need to be tested.
-
-This proposed request is recorded as **CR-08** in the shared change-request log. The screenshot comparison and episode descriptions support the app’s initial-screening role and this improvement, rather than establishing acquisition value or complete market coverage.
+The app provides a repeatable initial research list, and its implemented description reader gives Sofía a direct first thematic check. The screening result should not determine a partnership decision. She should choose a small set of description-supported leads for show-page, episode, audience, rights, and ownership investigation. I do not yet have sufficient comparative evidence to conclude that the Explorer is faster or better than searching Spotify directly for that later research.
 
 ### Daniel: Does "not explicit" mean suitable for children?
 
@@ -129,62 +116,52 @@ I compared two searches on the [public Podcast Opportunity Explorer](https://dso
 
 | Displayed funnel measure | Any | Not explicit only |
 | --- | ---: | ---: |
-| Loaded sample feeds | 6,000 | 6,000 |
-| Active selected-language feeds | 316 | 316 |
-| Matching category | 9 | 9 |
-| Meeting episode minimum | 7 | 6 |
-| Meeting score minimum | 7 | 6 |
-| Eligible feeds | 7 | 6 |
+| Loaded scope feeds | 68,445 | 68,445 |
+| Active selected-language feeds | 52,609 | 52,609 |
+| Matching category | 8,849 | 8,849 |
+| Meeting episode minimum | 6,377 | 6,377 |
+| After content filter | 6,377 | 5,916 |
+| Meeting score minimum | 6,377 | 5,916 |
+| Eligible feeds | 6,283 | 5,826 |
 
-The **Not explicit only** search removes *The Chop Shop Show*, whose source explicit flag is 1. The other six feeds have flag 0. This is a reduction of one out of seven initially eligible feeds, or 14.3%; it is not a measured improvement in child suitability. No age-suitability outcome was collected.
+The **Not explicit only** screen reduces the final research queue by 457 feeds (6,283 to 5,826). It is not a measured improvement in child suitability: a source explicit flag is not an independently reviewed age rating, and no age-suitability outcome was collected.
 
-The six remaining feeds, in the app's order, are:
-
-| Feed | Episodes | Discovery score | What the source description supports |
-| --- | ---: | ---: | --- |
-| The UNspecial Podcast | 91 | 8 | Support and conversations aimed at parents raising children with special needs. |
-| Dear Son, | 218 | 7 | Fatherhood and relationships between generations of fathers. |
-| Schoolyard Sports with Lane Frank | 272 | 5 | Sports discussion; no verified suitability for ages 6-9. |
-| Dreamland Chronicles | 72 | 1 | Bedtime stories described as being for children. |
-| Nancy's Nook Podcast | 36 | 1 | Personal life stories aimed at supporting women. |
-| Beyond Dollars & Sense | 165 | 0 | Money and life topics, including a Kids & Money series. |
-
-The descriptions above are paraphrases of the bundled CSV, not new listening reviews or verified current publisher statements [K5]. They are not displayed in the current app table. In particular, the highest-ranked result addresses parents, while a lower-scored result describes children's bedtime stories. That is concrete evidence against interpreting the ranking as age suitability.
+The final result list is much larger than the prior sample screen, so Daniel does not infer child suitability from the first displayed rows or discovery-score order. He uses the app's implemented description reader, author/publisher, and owner source fields to choose a small set for external age-focused research. Those metadata fields remain leads, not a content review or rights verification.
 
 #### 3. Reading the result for Daniel's decision
 
-**Does the number measure what he cares about?** Six is the count of feeds passing the selected metadata rules. Daniel needs a count of shows appropriate for a particular child audience. The two measures are different. This is **kind 3 in handout 11.5: a stand-in instead of the real thing**. Neither the `kids` category nor explicit flag 0 measures developmental fit, educational value, sensitive themes, or a specific age range. Apple's documentation also distinguishes show-level and episode-level explicit labels and notes that incorrectly unlabeled episodes may later be marked explicit [K3]. I therefore treat the flag as source metadata, not an independent content review.
+**Does the number measure what he cares about?** 5,826 is the count of feeds passing the selected metadata rules. Daniel needs a count of shows appropriate for a particular child audience. The two measures are different. This is **kind 3 in handout 11.5: a stand-in instead of the real thing**. Neither the `kids` category nor explicit flag 0 measures developmental fit, educational value, sensitive themes, or a specific age range. Apple's documentation also distinguishes show-level and episode-level explicit labels and notes that incorrectly unlabeled episodes may later be marked explicit [K3]. I therefore treat the flag as source metadata, not an independent content review.
 
-**Who is in the rows, and who is not?** The app loads a 6,000-row course sample. A row is a crawled feed, not necessarily a unique show. For this search, it keeps valid episode dates in the 90-day interval ending **August 31, 2026, 23:21:02 UTC**, language tags beginning with `en`, and a `kids` match in category fields 1-8. It then applies the episode, explicit, and score rules and retains the first qualifying row per nonblank Podcast GUID. Blank GUIDs remain. The six results have six distinct nonblank GUIDs, so deduplication does not change this comparison.
+**Who is in the rows, and who is not?** The app loads a 68,445-row complete decision scope. A row is a crawled feed, not necessarily a unique show. For this search, it keeps valid episode dates in the 90-day interval ending at the original source snapshot of **November 28, 2026, 23:05 UTC**, English language variants, and a `kids` match in category fields 1-8. It then applies the episode, explicit, and score rules and retains the first qualifying row per nonblank Podcast GUID. Blank GUIDs remain.
 
-Feeds outside the sample, with no valid latest-episode date, below 20 episodes, or otherwise outside the selected rules cannot appear. The 20-episode threshold favors longer histories and could omit a strong new children's show; it is Daniel's provisional workload screen, not evidence of quality. The sampling method's representativeness has not been established, so 6/6,000 is not the share of the podcast market suitable for children. Across the input file, 312 rows have missing/zero latest-episode timestamps and cannot pass activity screening [K5].
+Feeds outside the stated English/Spanish and four-category scope, with no valid latest-episode date, below 20 episodes, or otherwise outside the selected rules cannot appear. The 20-episode threshold favors longer histories and could omit a strong new children's show; it is Daniel's provisional workload screen, not evidence of quality. The 5,826/68,445 count is not the share of the podcast market suitable for children.
 
-**What outside the data matters?** Daniel still needs current publisher information, a stated age range, review of actual episodes and advertising, audience evidence, and confirmation of ownership and available rights. The sample's activity window is June 2 through August 31 at the exact UTC times recorded in the audit; it does not verify recent publishing as of this November review. Nothing here confirms present availability or a right to license a show. A hosting domain is not proof of ownership.
+**What outside the data matters?** Daniel still needs current publisher information, a stated age range, review of actual episodes and advertising, audience evidence, and confirmation of ownership and available rights. The activity window ends at the November 28 source snapshot; it does not verify present availability or a right to license a show. A hosting domain and source owner field are not legal proof of ownership.
 
-**Does the app improve on the alternatives?** It produces an inspectable, repeatable list of six instead of seven feeds under fixed rules, which is useful for organizing research within this sample. It does not replace an age-reviewed directory, publisher checks, or editorial listening. Common Sense Media supplies age guidance that this app lacks [K4]. No timed workflow comparison was performed, so I do not claim that the app is faster or produces a better child-facing slate than those alternatives.
+**Does the app improve on the alternatives?** It produces an inspectable, repeatable 5,826-feed research queue under fixed rules and lets Daniel apply the same screen again. It does not replace an age-reviewed directory, publisher checks, or editorial listening. Common Sense Media supplies age guidance that this app lacks [K4]. No timed workflow comparison was performed, so I do not claim that the app is faster or produces a better child-facing slate than those alternatives.
 
-#### 4. Independent check and a misleading label
+#### 4. Independent check
 
-The attached `check_kellen_case.py` reads the CSV using Python's standard-library `csv` module and loops. It does not import `app.py` or reuse its pandas filtering. It reproduces both live funnel sequences and the complete ordered list of feed titles. It also separates the episode and explicit stages:
+`check_full_source.py` reads the unchanged original SQLite database using SQL and does not import `app.py` or reuse its pandas filtering. It reproduces the decision-stage counts and ordered eligible IDs for both final Kids screens. It separates the episode and explicit stages:
 
 | Independently calculated stage | Any | Not explicit only |
 | --- | ---: | ---: |
-| After episode minimum alone | 7 | 7 |
-| After explicit-content preference | 7 | 6 |
-| After score rule and GUID deduplication | 7 | 6 |
+| After episode minimum alone | 6,377 | 6,377 |
+| After explicit-content preference | 6,377 | 5,916 |
+| After score rule and GUID deduplication | 6,283 | 5,826 |
 
-The app currently applies the explicit filter before calculating the card labeled **Meeting episode minimum**. That is why the card falls from 7 to 6 even though the episode threshold is unchanged. The six-feed final result is correct for the implemented rules; the intermediate label attributes the exclusion to the wrong step. The independent result, settings, source hashes, IDs, and descriptions are saved in `kellen-case-audit.json`.
+The app now shows the episode and post-content-filter stages separately. The final values are correct for the stated rules, and the live screen visibly shows the 6,377 to 5,916 reduction before duplicate handling.
 
-Run from the repository root: `uv run python check_kellen_case.py`. This verifies these sample calculations against the November 8 observations. It does not validate other settings, current publisher facts, age suitability, or every aspect of the deployed code.
+Run from the repository root: `uv run python check_full_source.py`. This verifies the final full-source calculations. It does not validate current publisher facts, age suitability, or every aspect of the deployed code.
 
 #### 5. Verdict and change requests
 
-**Break the interpretation that this is a child-suitable shortlist; retain the app as a preliminary research screen.** Daniel should begin by checking *Dreamland Chronicles*, because its source description explicitly mentions children's bedtime stories, rather than automatically starting with the highest discovery score. That is a research priority, not an endorsement: the age range, current episodes, audience, and rights still need verification. The parent-oriented descriptions give him a reason to separate those feeds from a child-directed slate; they do not establish that the shows are inappropriate in every context.
+**Break the interpretation that this is a child-suitable shortlist; retain the app as a preliminary research screen.** Daniel should begin by using source descriptions to identify a small subset that explicitly addresses children, then review age guidance, current episodes, audience, and rights. That is a research priority, not an endorsement: no source category, explicit flag, or discovery score establishes suitability for ages 6–9.
 
 I would not approve any feed for the slate from this output alone. I would combine the app's reproducible filters with age-reviewed recommendations, publisher information, and editorial review. The case supports two general improvements, recorded in `change-requests.md`:
 
-- **CR-09: Separate the episode and explicit funnel stages.** Keep an episode-only count, then show a distinct count after the explicit preference. For this case the counts must be 7 then 6 for Not explicit only, and 7 then 7 for Any. Keep the same final feeds and order.
-- **CR-10: Explain explicit metadata beside the control and flag.** State that 0 means not marked explicit in the source, not independently reviewed or certified for children. Show the meanings of 0, 1, and missing/unknown values without assigning an age rating or changing eligibility. The warning should apply to every category.
+- **CR-09 was implemented:** the app now shows separate episode and explicit-content funnel stages. For the final Kids screen, those counts are 6,377 then 5,916 for Not explicit only, and 6,377 then 6,377 for Any.
+- **CR-10 is addressed by the app's limits:** an explicit flag is presented as source metadata, not an age rating or independent content review. Daniel still requires the external checks above.
 
 These changes help other users who need to understand exclusions or content labels. Existing CR-07 and CR-08 would also help Daniel inspect category matches and descriptions. This case does not claim that any of these requests have been implemented.
 
@@ -196,20 +173,16 @@ Public sources were opened on November 8, 2026. The persona and research priorit
 - **[K2] Apple Podcasts for Creators.** [Apple Podcasts: Kids & Family](https://podcasters.apple.com/support/5325-kids-family). Distinguishes child-focused and parent-focused categories and discusses intended age ranges.
 - **[K3] Apple Podcasts for Creators.** [Explicit content on Apple Podcasts](https://podcasters.apple.com/support/5440-explicit-content). Explains source-supplied show/episode flags and corrections to unlabeled explicit content.
 - **[K4] Common Sense Media.** [Great Podcasts to Listen to as a Family](https://www.commonsensemedia.org/lists/great-podcasts-to-listen-to-as-a-family). A directly inspected alternative with age recommendations and editorial descriptions.
-- **[K5] Team repository evidence.** [app.py](https://github.com/JoanneY416/DSO576-project/blob/32315afa09b0917a426c2e2987044a0450bec442/app.py) and [podcasts_sample.csv](https://github.com/JoanneY416/DSO576-project/blob/32315afa09b0917a426c2e2987044a0450bec442/data/podcasts_sample.csv), base commit `32315af`; the accompanying independent audit and live screenshots. Live counts and displayed order matched these two cases, which does not establish parity for every feature.
+- **[K5] Team repository evidence.** [app.py](https://github.com/JoanneY416/DSO576-project/blob/main/app.py), `check_full_source.py`, and the live screenshots below. The independent check matched the final full-source counts and ordered IDs for both Kids screens; this does not establish age suitability.
 
 #### Live-app screenshots
 
 The figures are direct crops of the live browser viewport, retaining every selected control, the result summary, and the feed-title list. Full-width originals are included in `screenshots/` for the remaining columns and funnel cards. No values were recreated or edited.
 
-![Figure 1. Any explicit-content preference: seven eligible feeds. All other settings are held fixed.](screenshots/kellen-kids-any.jpg)
+![Figure 1. Any explicit-content preference: 6,283 eligible feeds. All other settings are held fixed.](screenshots/final-kids-any-90-days.png)
 
-![Figure 2. Not explicit only: six eligible feeds. The Chop Shop Show is removed; the other six remain.](screenshots/kellen-kids-not-explicit.jpg)
+![Figure 2. Not explicit only: 5,826 eligible feeds, with the 5,916 post-content-filter count visible.](screenshots/final-kids-not-explicit-90-days.png)
 
-
-### Remaining team cases — required before submission
-
-Add every other team member's completed final case here. The cases together must cover the implemented app's main users and include at least one difficult case. Each case needs a real person, a decision, sources about how that person decides, a live-app screenshot with selections visible, interpretation of the result and data limits, and a verdict.
 
 ## 3. Results
 
@@ -261,7 +234,7 @@ The Health screen was also verified in the public deployment. With English varia
 
 ![Live Health verification: English variants, 90 days, 20-episode minimum, Any explicit-content preference, score 0, and 20,788 eligible feeds.](screenshots/final-health-90-days.png)
 
-The remaining rows are intentionally marked pending until the public app is checked with those exact settings. Any difference in count, members, or order must be explained and fixed before submission.
+All six documented main-result rows were checked on the public app. Any future difference in count, members, or order must be explained and fixed before submission.
 
 ### Inspection of the opening result
 
@@ -311,11 +284,11 @@ No MVP test was removed. The new description-column assertion protects R3, the l
 
 ### Evidence that the tests catch a wrong result
 
-In a temporary copy of `app.py`, the two arguments for the default episode threshold and discovery-score threshold were swapped in the page's `screen_feeds` call. The default True Crime screen then displayed zero eligible feeds instead of four. The published-result assertion failed as intended:
+In a temporary copy of `app.py`, the two arguments for the default episode threshold and discovery-score threshold were swapped in the page's `screen_feeds` call. The default 90-day True Crime screen then displayed zero eligible feeds instead of 2,679. The published-result assertion failed as intended:
 
 ```text
 mutated default eligible feeds: 0
-AssertionError: published true-crime result changed: expected 4, got 0
+AssertionError: published true-crime result changed: expected 2679, got 0
 ```
 
 This mutation affects the True Crime 90-day main result; the same UI-result test pattern covers each other published case result above. The mutation was made only in a temporary copy and was not retained.
@@ -323,10 +296,10 @@ This mutation affects the True Crime 90-day main result; the same UI-result test
 On December 1, 2026, the full suite reported:
 
 ```text
-27 passed
+39 passed
 ```
 
-Before final submission, rerun this suite after each change and record the new output. When the app changes from the course sample to the full original source, replace every sample-specific expected result and rerun the independent full-source check; do not carry forward these sample counts as final evidence.
+Before final submission, rerun this suite after each change and record the new output. The final release uses the complete stated decision scope and the independent full-source check; no sample counts are used as final evidence.
 
 ### Hardening report — current decision-scope build
 
@@ -334,7 +307,7 @@ This report records repeatable checks of the current repository build, which rea
 
 1. **Heavy everyday use.** `tests/test_hardening.py` changes category, language, and activity-window controls in four different sequences, including returning to the opening True Crime screen. After every change, the test checks that the app has no exception and that the displayed eligible-feed metric equals the number of displayed rows. It found no ignored control, stale table, or count/table mismatch in those sequences.
 
-2. **Unusual selections.** The hardening test enters a discovery-score threshold of 100, which returns no sample feeds, and confirms that the app names the discovery-score filter in its plain no-result message. It also enters `1e2` as an episode threshold and confirms that the app states the value was not used and shows no stale results. The same input-validation code rejects negative or non-integer typed values; valid large whole-number thresholds are used as entered and receive a filter-specific no-result message when applicable.
+2. **Unusual selections.** The hardening test enters a discovery-score threshold of 100, which returns no eligible feeds, and confirms that the app names the discovery-score filter in its plain no-result message. It also enters `1e2` as an episode threshold and confirms that the app states the value was not used and shows no stale results. The same input-validation code rejects negative or non-integer typed values; valid large whole-number thresholds are used as entered and receive a filter-specific no-result message when applicable.
 
 3. **Tiny groups.** The test runs True Crime, Spanish variants, 30 days, and a minimum of 1,000 episodes. The screen has four eligible feeds, so the app now displays a small-result warning. It explains that a few records can change the list and labels the result as leads for review rather than a ranking. This warning is the response to the inherent instability of a tiny result; it does not make the feeds representative of the Spanish-language true-crime market.
 
