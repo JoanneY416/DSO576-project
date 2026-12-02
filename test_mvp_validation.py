@@ -109,7 +109,7 @@ def test_kids_episode_and_content_tiles(preference, expected_ids):
 
 
 def test_noninteger_or_negative_control_is_not_used():
-    _, _, _, parse, _ = current_functions(include_display=True)
+    _, _, _, parse, _, _ = current_functions(include_display=True)
     assert parse("1e2", "Minimum episodes") == (
         None,
         "Minimum episodes was not used. Enter a whole number that is zero or greater.",
@@ -122,7 +122,7 @@ def test_noninteger_or_negative_control_is_not_used():
 
 
 def test_empty_result_message_names_explicit_preference():
-    _, screen_data, _, _, message = current_functions(include_display=True)
+    _, screen_data, _, _, message, _ = current_functions(include_display=True)
     feeds = fixture()
     feeds["language_normalized"] = ["en"] * len(feeds)
     feeds["latest_episode"] = pd.to_datetime(["2026-01-31"] * len(feeds), utc=True)

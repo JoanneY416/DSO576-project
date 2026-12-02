@@ -21,6 +21,7 @@ def current_functions(include_display=False):
         if isinstance(node, ast.FunctionDef) and node.name in {
             "load_feeds", "screen_feeds", "language_label", "eligible_display_table",
             "parse_nonnegative_integer", "empty_result_message",
+            "feed_description",
         }:
             node.decorator_list = []
             definitions.append(node)
@@ -37,6 +38,7 @@ def current_functions(include_display=False):
             scope["eligible_display_table"],
             scope["parse_nonnegative_integer"],
             scope["empty_result_message"],
+            scope["feed_description"],
         )
     return functions
 
