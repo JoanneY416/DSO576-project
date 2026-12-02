@@ -80,3 +80,30 @@ uv run pytest -q
 - `check_full_source.py` — independent SQLite-based check against the original Podcast Index database.
 - `build_decision_scope.py` — reproducibly rebuilds the complete decision-scope database from the original source.
 - `validation.md` — the working source for `validation.pdf`.
+
+## Review checks added after commit 66568d3
+
+The review copy adds a sixth published-result test (Kids with Any explicit
+preference), exact typed-input checks from R5.1, and a reproducible mutation check:
+
+```text
+uv run python check_mutation_evidence.py
+```
+
+It runs six published-result tests on unchanged and intentionally incorrect
+app copies, saving complete output in `verification-evidence/`. Success requires
+six baseline passes and six numeric-assertion failures in the incorrect copy.
+The real application and data are unchanged. These are local checks and do not
+replace public-deployment verification.
+
+To reproduce the independent full-source check, obtain the retained unchanged
+November 28, 2026 publisher database used for this release, then run:
+
+```text
+uv run python check_full_source.py --database ../dataset_podcast-index/data/podcastindex_feeds.db
+```
+
+The current export is available from
+[Podcast Index](https://public.podcastindex.org/podcastindex_feeds.db.tgz), but it
+may contain a different snapshot. See validation part 3 for acquisition steps,
+the exact snapshot requirement, and the remaining original-source evidence gap.

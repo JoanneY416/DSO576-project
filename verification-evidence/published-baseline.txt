@@ -1,0 +1,88 @@
+......                                                                   [100%]
+==================================== PASSES ====================================
+_ test_published_case_result_is_shown_by_the_app[true-crime-30-days-settings0-2256] _
+----------------------------- Captured stderr call -----------------------------
+2026-12-01 20:47:47.410 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:47:49.138 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-01 20:47:49.483 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+_ test_published_case_result_is_shown_by_the_app[true-crime-90-days-settings1-2679] _
+----------------------------- Captured stderr call -----------------------------
+2026-12-01 20:47:49.495 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:47:49.885 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-01 20:47:50.338 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+_ test_published_case_result_is_shown_by_the_app[children-any-settings2-6283] __
+----------------------------- Captured stderr call -----------------------------
+2026-12-01 20:47:50.350 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:47:50.729 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-01 20:47:51.105 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+_ test_published_case_result_is_shown_by_the_app[children-not-explicit-settings3-5826] _
+----------------------------- Captured stderr call -----------------------------
+2026-12-01 20:47:51.130 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:47:51.650 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-01 20:47:52.007 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+_ test_published_case_result_is_shown_by_the_app[spanish-music-all-variants-settings4-1567] _
+----------------------------- Captured stderr call -----------------------------
+2026-12-01 20:47:52.028 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:47:52.385 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-01 20:47:52.651 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+_ test_published_case_result_is_shown_by_the_app[wellness-health-settings5-20788] _
+----------------------------- Captured stderr call -----------------------------
+2026-12-01 20:47:52.660 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:47:53.306 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-01 20:47:53.727 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+=========================== short test summary info ============================
+PASSED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[true-crime-30-days-settings0-2256]
+PASSED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[true-crime-90-days-settings1-2679]
+PASSED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[children-any-settings2-6283]
+PASSED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[children-not-explicit-settings3-5826]
+PASSED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[spanish-music-all-variants-settings4-1567]
+PASSED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[wellness-health-settings5-20788]
+6 passed in 6.61s

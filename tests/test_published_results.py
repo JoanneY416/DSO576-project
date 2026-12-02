@@ -21,6 +21,11 @@ CASES = [
         2679,
     ),
     (
+        "children-any",
+        {"category": "kids", "language": "English (all variants)", "days": 90},
+        6283,
+    ),
+    (
         "children-not-explicit",
         {
             "category": "kids",

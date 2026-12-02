@@ -1,5 +1,7 @@
 # Podcast Opportunity Explorer validation
 
+> Review copy based on GitHub commit 66568d3, with local test/documentation additions. The original publisher database and final public deployment have not been rechecked in this revision. Final video and release-consistency work remain pending.
+
 Podcast Opportunity Explorer helps iHeartMedia content-acquisition managers make an initial research queue of podcast feeds to investigate. The app searches a complete, stated 68,445-row decision scope extracted from the 4,773,746-row Podcast Index source snapshot of November 28, 2026. It supports English and Spanish language variants in the True Crime, Kids, Health, and Music categories, using category, activity window, episode history, explicit-content preference, and a discovery-score threshold. It supports research prioritization, not an acquisition decision: the data do not measure audience, rights, ownership, revenue, brand safety, or commercial fit.
 
 ## 1. Design
@@ -38,6 +40,8 @@ The 90-day screen adds 423 feeds to Bella's research queue. That is a broader se
 ### Sophie: wellness-brand podcast outreach
 
 Sophie Chen is an influencer-partnerships manager at a PR agency representing a wellness brand that plans an early-2027 launch. She must decide which health and wellness podcasts to research for a possible guest appearance by the brand's founder. A poor shortlist wastes outreach time and campaign resources on inactive shows or shows that are unsuitable for the brand's intended audience.
+
+Sophie's identity, PR-agency role, wellness client, launch timing, and screening choices are scenario assumptions, not verified arrangements or an interview with a real person.
 
 Sophie normally researches a podcast's content, audience, format, and previous guests before pitching it, as [Curzon PR's pitching guidance](https://curzonpr.com/theprinsider/how-to-pitch-to-podcasts-a-playbook-for-pr-firms/) recommends. She could search directories such as Listen Notes and use [Rephonic's podcast-search tool](https://rephonic.com/blog/podcast-search-tool/) to investigate estimated audience, listener demographics, and prior guests. Those alternatives remain necessary: the app's feed metadata cannot establish audience fit, listener engagement, or whether a show accepts outside guests.
 
@@ -161,9 +165,9 @@ Run from the repository root: `uv run python check_full_source.py`. This verifie
 I would not approve any feed for the slate from this output alone. I would combine the app's reproducible filters with age-reviewed recommendations, publisher information, and editorial review. The case supports two general improvements, recorded in `change-requests.md`:
 
 - **CR-09 was implemented:** the app now shows separate episode and explicit-content funnel stages. For the final Kids screen, those counts are 6,377 then 5,916 for Not explicit only, and 6,377 then 6,377 for Any.
-- **CR-10 is addressed by the app's limits:** an explicit flag is presented as source metadata, not an age rating or independent content review. Daniel still requires the external checks above.
+- **CR-10 remains partially addressed:** the report explains why an explicit flag is not an age rating, but the app does not yet explain 0, 1, and missing/unknown flags beside the filter/table. Daniel still requires the external checks above.
 
-These changes help other users who need to understand exclusions or content labels. Existing CR-07 and CR-08 would also help Daniel inspect category matches and descriptions. This case does not claim that any of these requests have been implemented.
+These changes help other users who need to understand exclusions or content labels. The current table displays all eight category fields, and the description reader implements the description portion of CR-08. Show-page/listening links remain absent. The explicit-flag explanation requested in CR-10 is not fully implemented at the filter/table; the general limitations must not be described as completing that request.
 
 #### Sources and evidence
 
@@ -188,7 +192,7 @@ The figures are direct crops of the live browser viewport, retaining every selec
 
 ### Main results and definitions
 
-The main result is an ordered list of eligible podcast feeds for a selected category and language screen, plus the list's count and funnel counts. One row is one Podcast Index feed, not necessarily one unique show. A feed is eligible when its latest nonzero episode timestamp is inside the selected activity window ending at the source snapshot; its normalized language is the selected base language or one of that language's regional variants; its category occurs in `category1` through `category8`; its episode count and discovery score meet the selected minimums; and it meets the selected explicit-content preference. Repeated nonblank `podcastGuid` values are deduplicated by retaining the first source row; blank GUIDs remain as separate feeds. The displayed list is ordered by discovery score descending, then episode count descending, then title ascending. Discovery score is a Podcast Index app/developer-request signal, not audience size, quality, or acquisition value.
+The main result is an ordered list of eligible podcast feeds for a selected category and language screen, plus the list's count and funnel counts. One row is one Podcast Index feed, not necessarily one unique show. A feed is eligible when its latest nonzero episode timestamp is inside the selected activity window ending at the source snapshot; its normalized language is the selected base language or one of that language's regional variants; its category occurs in `category1` through `category8`; its episode count and discovery score meet the selected minimums; and it meets the selected explicit-content preference. Repeated nonblank `podcastGuid` values are deduplicated by retaining the first source row; blank GUIDs remain as separate feeds. The displayed list is ordered by discovery score descending, then episode count descending, then title ascending. Discovery score is a Podcast Index app/developer-request signal, not audience size, quality, or acquisition value. In the bundled 68,445-row decision scope, the observed score range is 0–9 (measured directly from SQLite during this revision). This is an observed scope range, not a claimed theoretical range or a verified range for the original full database.
 
 The independent source is Podcast Index's original SQLite file, `podcastindex_feeds.db`, downloaded from the publisher and kept unchanged outside this repository. The checked copy is **5,156,528,128 bytes**, was modified **2026-11-28 23:11:39 UTC**, contains **4,773,746 feeds**, and has a latest valid episode timestamp of **2026-11-28 23:05:00 UTC**. This is the period/snapshot for every full-source result below.
 
@@ -236,13 +240,52 @@ The Health screen was also verified in the public deployment. With English varia
 
 All six documented main-result rows were checked on the public app. Any future difference in count, members, or order must be explained and fixed before submission.
 
+### Reproducing the original-source check (R7.1a)
+
+The original source is Podcast Index's published database archive:
+[Podcast Index database archive](https://public.podcastindex.org/podcastindex_feeds.db.tgz).
+The course [dataset repository](https://github.com/USC-DSO-576-PS/dataset_podcast-index)
+provides `download_data.py`. Its README gives these commands, run one per line:
+
+```text
+cd ~/dso576
+git clone https://github.com/USC-DSO-576-PS/dataset_podcast-index.git
+cd dataset_podcast-index
+uv run python download_data.py
+cd data
+tar -xf podcastindex_feeds.db.tgz
+```
+
+If the dataset repository already exists, use that copy rather than cloning over
+it. Keep the extracted publisher file unchanged outside this application repo.
+Run the check from the application folder, using an explicit path if needed:
+
+```text
+uv run python check_full_source.py --database ../dataset_podcast-index/data/podcastindex_feeds.db
+```
+
+**Snapshot requirement and remaining evidence:** the archive URL is a changing
+publisher export, not a guaranteed archive of November 28, 2026. To reproduce the
+reported results, obtain the team's retained unchanged November 28 source file
+(5,156,528,128 bytes; source reference 2026-11-28 23:05 UTC). The script checks
+that its snapshot matches the bundled metadata. A different downloaded snapshot
+requires rebuilding and revalidating the scope and refreshing all affected
+results; it must not be presented as matching this release automatically.
+
+The current machine's dataset `data/` directory is empty, so this review did not
+rerun `check_full_source.py` against the publisher original. The preceding
+comparison table and original-source claims are retained from the team's prior
+report. Before submission, attach the unedited script stdout and verify the
+file's actual download date from the team's download record. File modification
+time is not proof of download time. This remains a release evidence gap.
+
 ### Inspection of the opening result
 
 The first ten feeds in the independent 90-day True Crime result were inspected by ID and source description. They include **48 Hours**, **Always True Crime**, **Coffeehouse Crime**, **Crime Stories with Nancy Grace**, and **Crime World**, which have source descriptions about crime/justice reporting or true-crime storytelling. They also include entries whose primary categories are TV, documentary, news, society, fiction, or leisure. This confirms that the screen matches a category in any of the eight source category fields, rather than claiming that every result's primary category is True Crime. It also reinforces why the list is a research queue requiring human review, not an acquisition ranking.
 
-## 4. Tests
+## 4. Tests and hardening
 
-Run the full suite with the command in the README:
+Run the full suite with `uv run pytest -q`.
 ### R3.1: reading a selected feed's description
 
 The result table now includes a **Read a feed description** selector. After choosing any eligible
@@ -265,9 +308,9 @@ The public deployment was also inspected manually. Selecting **A Tale of Two Hyg
 
 ![Live description-reader verification for A Tale of Two Hygienists Podcast.](screenshots/final-description-reader.png)
 
-The automated suite contains 13 tests. The original regression test, `test_screening_keeps_blank_guid_and_removes_repeat_guid`, constructs a three-row example by hand: two rows share a nonblank GUID and one has a blank GUID. It verifies that the app keeps the first nonblank-GUID row, removes the repeated-GUID row, and retains the blank-GUID row. This protects a consequential property of the feed queue: a repeated identified feed should not be counted twice, while a feed without an identifier should not be discarded merely because it cannot be deduplicated safely.
+The original MVP suite contained 13 tests; the current review suite is reported below. The original regression test, `test_screening_keeps_blank_guid_and_removes_repeat_guid`, constructs a three-row example by hand: two rows share a nonblank GUID and one has a blank GUID. It verifies that the app keeps the first nonblank-GUID row, removes the repeated-GUID row, and retains the blank-GUID row. This protects a consequential property of the feed queue: a repeated identified feed should not be counted twice, while a feed without an identifier should not be discarded merely because it cannot be deduplicated safely.
 
-`test_mvp_validation.py` adds coverage for the activity-window boundary, missing episode dates, a category match in `category8`, language selection including English variants, episode and discovery-score boundaries, explicit-content filtering, missing and malformed numeric values during loading, and the empty-result screen. `validate_current_mvp.py` independently recalculates the funnel counts and ordered results for 10 settings directly from the CSV, including the Bella, Sophie, and Sofía screens. `check_standalone.py` verifies that the app runs from the bundled repository files.
+`test_mvp_validation.py` adds coverage for the activity-window boundary, missing episode dates, a category match in `category8`, language selection including English variants, episode and discovery-score boundaries, explicit-content filtering, missing and malformed numeric values during loading, and the empty-result screen. `validate_current_mvp.py` independently recalculates the funnel counts and ordered results for 10 settings directly from the CSV, including the Bella, Sophie, and Sofía screens. `check_standalone.py` checks required bundled files and HTTP health/root responses; it does not prove that the page calculation initialized successfully.
 
 The team ran the verification on November 8, 2026 with:
 
@@ -282,28 +325,67 @@ The published-result and language-variant tests read the same complete decision-
 
 No MVP test was removed. The new description-column assertion protects R3, the language-family tests protect R4, and the typed-threshold, funnel-stage, and empty-result-message tests protect R5. Each of those changes has a regression test that would fail if its protected behavior disappeared.
 
-### Evidence that the tests catch a wrong result
+### Evidence that tests catch wrong calculations (R8.2)
 
-In a temporary copy of `app.py`, the two arguments for the default episode threshold and discovery-score threshold were swapped in the page's `screen_feeds` call. The default 90-day True Crime screen then displayed zero eligible feeds instead of 2,679. The published-result assertion failed as intended:
-
-```text
-mutated default eligible feeds: 0
-AssertionError: published true-crime result changed: expected 2679, got 0
-```
-
-This mutation affects the True Crime 90-day main result; the same UI-result test pattern covers each other published case result above. The mutation was made only in a temporary copy and was not retained.
-
-On December 1, 2026, the full suite reported:
+`tests/test_published_results.py` now includes both Kids preferences, so every
+number in R7.1(b) is protected. `check_mutation_evidence.py` runs these same tests
+on two disposable app copies: the unchanged code and a copy in which the page
+passes the episode and discovery-score thresholds in the wrong positions. The
+real application and its data are never modified. Run:
 
 ```text
-39 passed
+uv run python check_mutation_evidence.py
 ```
 
-Before final submission, rerun this suite after each change and record the new output. The final release uses the complete stated decision scope and the independent full-source check; no sample counts are used as final evidence.
+The baseline passed all six cases. In the mutated copy each case failed a numeric
+assertion, rather than an import or startup assertion. The following are exact
+assertion lines from `verification-evidence/published-threshold-swap.txt`, in the
+same order as the cases below:
+
+| Published result | Expected | Mutated result |
+| --- | ---: | ---: |
+| True Crime, English variants, 30 days | 2,256 | 0 |
+| True Crime, English variants, 90 days | 2,679 | 0 |
+| Kids, English variants, Any | 6,283 | 0 |
+| Kids, English variants, Not explicit only | 5,826 | 0 |
+| Music, Spanish variants | 1,567 | 0 |
+| Health, English variants | 20,788 | 0 |
+
+```text
+E   AssertionError: assert 0 == 2256
+E   AssertionError: assert 0 == 2679
+E   AssertionError: assert 0 == 6283
+E   AssertionError: assert 0 == 5826
+E   AssertionError: assert 0 == 1567
+E   AssertionError: assert 0 == 20788
+```
+
+The complete baseline and failure outputs are retained in `verification-evidence/`.
+This experiment demonstrates sensitivity to this specific calculation-call error;
+it is not proof that tests detect every possible incorrect definition or ordering.
+No prior test was removed or weakened. One missing published Kids baseline was
+added, plus six page-level checks for the exact typed inputs named in R5.1.
+
+### Final local regression run
+
+Command: `uv run pytest -q` (executed using the existing project Python environment).
+
+```text
+..............................................                           [100%]
+46 passed in 20.31s
+```
+
+Complete stdout: `verification-evidence/final-tests.txt`.
+
+The application code and bundled data are unchanged from commit 66568d3. These
+results were obtained locally with the project environment, not on the public
+hosting service. The new typed-input tests verify scores 10, 100, and 500 are
+used as entered with score-specific empty-result messages; 99999 episodes is
+used exactly; -5 and 1e2 are explicitly rejected without a stale table.
 
 ### Hardening report — current decision-scope build
 
-This report records repeatable checks of the current repository build, which reads the complete stated decision scope. The five checks must be rerun after final deployment, and the final screenshots, video, README, and validation numbers must then be compared again.
+This report records repeatable checks of the current repository build, which reads the complete stated decision scope. The automated checks below exercise the local running Streamlit app through AppTest. They do not establish public-host availability, browser layout, or final video consistency. Those release checks remain open.
 
 1. **Heavy everyday use.** `tests/test_hardening.py` changes category, language, and activity-window controls in four different sequences, including returning to the opening True Crime screen. After every change, the test checks that the app has no exception and that the displayed eligible-feed metric equals the number of displayed rows. It found no ignored control, stale table, or count/table mismatch in those sequences.
 
@@ -313,4 +395,4 @@ This report records repeatable checks of the current repository build, which rea
 
 4. **Data problems.** The duplicate-GUID test confirms that a repeated nonblank GUID is not counted twice while a blank GUID is retained. Loader tests cover zero/missing timestamps, blank episode counts, malformed discovery scores, and whitespace/case normalization. Language tests cover regional tags, including the boundary between `es` and an unrelated tag beginning with the same letters. These tests found the previously reported risk that regional Spanish tags could be omitted; the all-variants rule and its real-data test now protect that behavior. They do not prove that the publisher's source is error-free, so source-metadata limits remain stated beside the results.
 
-5. **Consistency.** The published-result tests compare the displayed card and displayed table for the True Crime, children, Spanish-music, and wellness case selections. The mutation check in the preceding section showed that a wrong page-to-calculation call changes the displayed True Crime result and fails the test. The README now describes the complete decision scope, but final live-app screenshots, the final video, and every case narrative must still be refreshed to show the scoped-source results; that cross-artifact final-release check remains open.
+5. **Consistency.** The published-result tests compare the displayed card and displayed table for the True Crime, children, Spanish-music, and wellness case selections. The mutation check in the preceding section showed that a wrong page-to-calculation call changes the displayed True Crime result and fails the test. The repository already contains final-scope screenshots and updated case narratives. Those are evidence inherited from commit 66568d3, not newly captured in this review. A fresh public-browser check, PDF visual inspection, and comparison with the final video remain open. No final video work was performed in this revision.

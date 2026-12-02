@@ -1,0 +1,9 @@
+{
+  "base_commit": "66568d3d0b595505fb5b9841b09741458455092d",
+  "scope_rows": 68445,
+  "observed_scope_score_min": 0,
+  "observed_scope_score_max": 9,
+  "scope_sha256": "2b5c74049638594052409d5345c7e976bdf59ea05219a9c55485601c073ff99a",
+  "original_publisher_check_rerun": false,
+  "reason": "Original publisher database absent from local dataset data directory."
+}
