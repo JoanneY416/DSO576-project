@@ -57,7 +57,7 @@ The 20,788 feeds are therefore leads for research, not proof of partnership oppo
 
 ### Sofía: Spanish-language nostalgic music and cover versions
 
-Use Podcast Opportunity Explorer to build an initial research list, then read descriptions to check for nostalgic music and cover versions. Set the episode minimum to 0 rather than excluding candidates through an unexamined default. Sonidos y Sonados deserves further investigation, but the results do not justify a partnership decision or establish that the app is more helpful than searching Spotify directly.
+This case uses the final Spanish-Music screen with a 20-episode minimum and returns 1,567 research leads. Sofía uses source descriptions to identify possible nostalgic-music and cover-version themes, then investigates them externally. The screen alone does not establish thematic fit, justify a partnership, or demonstrate an advantage over searching Spotify directly. A lower episode minimum is an available alternative, not the setting used for the result and screenshot below.
 
 #### 1. The person and the decision
 
@@ -90,11 +90,11 @@ The 20-episode minimum is an adjustable workload rule, not Sofía's thematic req
 
 **Does the number measure what she cares about?** The Spanish-language and music filters support initial screening, but they do not establish that a show features nostalgic music or cover versions. I consider reading descriptions necessary.
 
-The live description reader supplies source text for each selected feed but does not itself classify nostalgia or cover versions. Sofía should select descriptions with apparent thematic relevance, then inspect the linked publisher/show pages and listen to recent episodes. This is the appropriate next step because category and language metadata do not establish either theme, quality, audience interest, or partnership value.
+The live description reader supplies source text for each selected feed but does not itself classify nostalgia or cover versions. Sofía should select descriptions with apparent thematic relevance, then use external searches to find publisher or show pages and listen to recent episodes. The app does not supply those external links. This is the appropriate next step because category and language metadata do not establish either theme, quality, audience interest, or partnership value.
 
 **Who is in the rows, and who is not?** One row represents a crawled feed, not necessarily a unique show. The program applies valid-date, all-Spanish-variant, Music-category, episode-count, explicit-content, and score filters. It then retains the first occurrence of repeated nonblank Podcast GUIDs; blank GUIDs remain. The Music filter checks all eight category fields, so a result may have Music in a secondary rather than primary category. Activity is measured relative to the original source snapshot, not necessarily today. Feeds outside the stated English/Spanish and four-category decision scope, those failing the selected conditions, and those missing valid dates are absent.
 
-**What outside the data matters?** Sofía needs to know whether the candidate's listeners share her intended audience's interest in nostalgic music and cover versions. Episode descriptions establish thematic fit, but they do not establish listeners' interests. Spotify's audience-research guidance above describes ways to ask listeners what content they enjoy. Such feedback would be evidence to seek in further investigation, not evidence collected in this case. The app table provides no direct evidence of audience-interest fit, and I have not obtained listener feedback for either audience. The risk that mismatched programming could disappoint listeners remains a scenario assumption.
+**What outside the data matters?** Sofía needs to know whether the candidate's listeners share her intended audience's interest in nostalgic music and cover versions. The source-provided feed descriptions offer preliminary clues about thematic fit; they do not establish it or reveal listeners' interests. Sofía still needs to review episodes to assess the theme and format. Spotify's audience-research guidance above describes ways to ask listeners what content they enjoy. Such feedback would be evidence to seek in further investigation, not evidence collected in this case. The app table provides no direct evidence of audience-interest fit, and I have not obtained listener feedback for either audience. The risk that mismatched programming could disappoint listeners remains a scenario assumption.
 
 **What could she wrongly conclude?** The 1,567 returned feeds do not prove that all are nostalgic-music or cover-version shows, or that they are the best partnership targets. The list is complete only for the stated scope and metadata rules. Sofía should not treat it as a market-size estimate or as a reason to stop looking elsewhere.
 
@@ -192,7 +192,7 @@ The figures are direct crops of the live browser viewport, retaining every selec
 
 ### Main results and definitions
 
-The main result is an ordered list of eligible podcast feeds for a selected category and language screen, plus the list's count and funnel counts. One row is one Podcast Index feed, not necessarily one unique show. A feed is eligible when its latest nonzero episode timestamp is inside the selected activity window ending at the source snapshot; its normalized language is the selected base language or one of that language's regional variants; its category occurs in `category1` through `category8`; its episode count and discovery score meet the selected minimums; and it meets the selected explicit-content preference. Repeated nonblank `podcastGuid` values are deduplicated by retaining the first source row; blank GUIDs remain as separate feeds. The displayed list is ordered by discovery score descending, then episode count descending, then title ascending; exact ties retain source-row order. Discovery score is a Podcast Index app/developer-request signal, not audience size, quality, or acquisition value. In the bundled 68,445-row decision scope, the observed score range is 0–9 (measured directly from SQLite during this revision). This is an observed scope range, not a claimed theoretical range or a verified range for the original full database.
+The main result is an ordered list of eligible podcast feeds for a selected category and language screen, plus the list's count and funnel counts. One row is one Podcast Index feed, not necessarily one unique show. A feed is eligible when its latest nonzero episode timestamp is inside the selected activity window ending at the source snapshot; its normalized language is the selected base language or one of that language's regional variants; its category occurs in `category1` through `category8`; its episode count and discovery score meet the selected minimums; and it meets the selected explicit-content preference. Repeated nonblank `podcastGuid` values are deduplicated by retaining the first source row; blank GUIDs remain as separate feeds. This legacy rule also groups the known empty-address placeholder. Unrelated feeds can share that GUID, so some otherwise eligible feeds may be omitted; the queue count is not a verified number of unique shows. This limitation is also stated beside the app's results. The displayed list is ordered by discovery score descending, then episode count descending, then title ascending; exact ties retain source-row order. Discovery score is a Podcast Index app/developer-request signal, not audience size, quality, or acquisition value. In the bundled 68,445-row decision scope, the observed score range is 0–9 (measured directly from SQLite during this revision). This is an observed scope range, not a claimed theoretical range or a verified range for the original full database.
 
 The independent source is Podcast Index's original SQLite file, `podcastindex_feeds.db`, downloaded from the publisher and kept unchanged outside this repository. The checked copy is **5,156,528,128 bytes**, was modified **2026-11-28 23:11:39 UTC**, contains **4,773,746 feeds**, and has a latest valid episode timestamp of **2026-11-28 23:05:00 UTC**. This is the period/snapshot for every full-source result below.
 
@@ -287,9 +287,13 @@ file modification time alone is not a download receipt.
 - [eff103d — final case refresh](https://github.com/JoanneY416/DSO576-project/commit/eff103d): aligned the personas and cases with the final-scope evidence.
 
 `verification-evidence/history-evidence.json` records exact commit timestamps,
-screenshot hashes, and a code/data identity comparison. The current app and scope
-are identical to those in the recorded public verification. These records remain
-valid historical evidence; they do not promise that hosting is available forever.
+screenshot hashes, and the historical code/data comparison. The scope data are
+unchanged. After the legacy GUID policy was restored, all six current funnel
+counts and ordered-ID hashes were checked against the earlier results and match,
+as recorded in `verification-evidence/guid-policy-restoration.json`. The current
+app also adds a visible GUID-grouping limitation; its source code is not claimed
+byte-identical to the historical app. The screenshots retain the same selections
+and numbers and remain historical public evidence, not a new public-browser run.
 The routine final signed-out link check is still appropriate at submission.
 
 ### Additional independent SQL check of the shipped scope
@@ -404,22 +408,27 @@ E   AssertionError: assert 0 == 20788
 The complete baseline and failure outputs are retained in `verification-evidence/`.
 This experiment demonstrates sensitivity to this specific calculation-call error;
 it is not proof that tests detect every possible incorrect definition or ordering.
-No prior test was removed or weakened. One missing published Kids baseline was
-added, plus six page-level checks for the exact typed inputs named in R5.1.
+The original MVP tests remain. One missing published Kids baseline and six
+page-level checks for the exact typed inputs in R5.1 were added. The two later
+placeholder-exemption cases were replaced when that policy was reverted; the
+replacement legacy-policy tests and the reason for this change are documented
+in the GUID policy restoration section below. The six-case mutation evidence
+shown here is retained from its recorded run.
 
 ### Final local regression run
 
 Command: `uv run pytest -q` (executed with the project environment).
 
 ```text
-..................................................                       [100%]
-50 passed in 27.05s
+....................................................                     [100%]
+52 passed in 38.53s
 ```
 
 Complete stdout: `verification-evidence/final-tests.txt`. The suite now includes
 the six-case full-order SQL comparison and the three checker-defect regressions.
 
-The application code and bundled data are unchanged from commit 66568d3. These
+The bundled data are unchanged. The current app restores the legacy GUID
+grouping and adds an explicit limitation beside the result. These regression
 results were obtained locally with the project environment, not on the public
 hosting service. The new typed-input tests verify scores 10, 100, and 500 are
 used as entered with score-specific empty-result messages; 99999 episodes is
@@ -461,9 +470,5 @@ characterizes the requested legacy grouping in pandas and SQL, including blank
 values and case-sensitive nonblank groups. This does not prove identity of the
 merged records. The rest of the regression suite is retained.
 
-Command: `uv run pytest -q`
-
-```text
-....................................................                     [100%]
-52 passed in 38.53s
-```
+The complete current suite has 52 passing tests. Its unedited output is shown
+in section 4 and saved in `verification-evidence/final-tests.txt`.
