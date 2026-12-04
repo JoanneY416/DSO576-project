@@ -1,4 +1,7 @@
-"""O5: a UUID generated from an empty feed address is not a feed identifier."""
+"""Characterize the explicitly restored legacy grouping, including its known limit.
+
+This is not evidence that a shared placeholder identifies the same show.
+"""
 import sqlite3
 
 import pandas as pd
@@ -9,7 +12,7 @@ from validate_current_mvp import current_functions
 
 
 @pytest.mark.parametrize("executor", ["pandas", "sql"])
-def test_placeholder_and_blank_guids_survive_while_real_duplicates_are_removed(executor):
+def test_restored_legacy_rule_groups_every_nonblank_guid_case_sensitively(executor):
     placeholder = "c9c7bad3-4712-514e-9ebd-d1e208fa1b76"
     guids = [placeholder, placeholder, placeholder.upper(), "", "real-guid", "real-guid", placeholder.upper()]
     ids = list(range(101, 108))
@@ -33,5 +36,6 @@ def test_placeholder_and_blank_guids_survive_while_real_duplicates_are_removed(e
                 for i, guid in zip(ids, guids)
             ])
             actual = screen_case(connection, 7, 100000, "music", "en", 30, 20, "Any", 0)[1]
-    # Four placeholder rows and a blank all survive; only the repeated real GUID loses a row.
-    assert actual == [101, 102, 103, 104, 105, 107]
+    # The requested legacy policy groups placeholder values too. The app explicitly
+    # warns that this can collapse unrelated shows. Blanks remain separate.
+    assert actual == [101, 103, 104, 105]

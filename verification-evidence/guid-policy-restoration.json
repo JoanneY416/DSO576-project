@@ -1,0 +1,9 @@
+{
+  "policy": "Legacy: first source row for every repeated nonblank GUID; blank GUIDs remain",
+  "requested_result": 2679,
+  "all_six_results_match_5ac3e07": true,
+  "all_funnel_stages_and_ordered_id_hashes_match": true,
+  "known_limit": "Shared placeholders can merge unrelated feeds; a caption next to results states that eligible feeds may be omitted.",
+  "supplied_video_unchanged": true,
+  "historical_exception_proof": "guid-fix-* files record the prior exception under commit 289fbd0, not the current policy."
+}

@@ -1,52 +1,52 @@
 FFFFFF                                                                   [100%]
 =================================== FAILURES ===================================
-_ test_published_case_result_is_shown_by_the_app[true-crime-30-days-settings0-2257] _
-tests/test_published_results.py:76: in test_published_case_result_is_shown_by_the_app
+_ test_published_case_result_is_shown_by_the_app[true-crime-30-days-settings0-2256] _
+tests/test_published_results.py:74: in test_published_case_result_is_shown_by_the_app
     assert _metric_value(app, "Eligible feeds") == expected_eligible
-E   AssertionError: assert 0 == 2257
-E    +  where 0 = _metric_value(AppTest(\n    _script_path='/private/var/folders/cg/_1t8_jq91375wfcr_05jqwtr0000gn/T/podcast-mutation-byvcnnuv/publishe...       }\n                )\n            }\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n), 'Eligible feeds')
+E   AssertionError: assert 0 == 2256
+E    +  where 0 = _metric_value(AppTest(\n    _script_path='/private/var/folders/cg/_1t8_jq91375wfcr_05jqwtr0000gn/T/podcast-mutation-y9vz_zou/publishe...       }\n                )\n            }\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n), 'Eligible feeds')
 ----------------------------- Captured stderr call -----------------------------
-2026-12-04 11:31:09.488 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-_ test_published_case_result_is_shown_by_the_app[true-crime-90-days-settings1-2680] _
-tests/test_published_results.py:76: in test_published_case_result_is_shown_by_the_app
+2026-12-01 20:47:54.753 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+_ test_published_case_result_is_shown_by_the_app[true-crime-90-days-settings1-2679] _
+tests/test_published_results.py:74: in test_published_case_result_is_shown_by_the_app
     assert _metric_value(app, "Eligible feeds") == expected_eligible
-E   AssertionError: assert 0 == 2680
-E    +  where 0 = _metric_value(AppTest(\n    _script_path='/private/var/folders/cg/_1t8_jq91375wfcr_05jqwtr0000gn/T/podcast-mutation-byvcnnuv/publishe...       }\n                )\n            }\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n), 'Eligible feeds')
+E   AssertionError: assert 0 == 2679
+E    +  where 0 = _metric_value(AppTest(\n    _script_path='/private/var/folders/cg/_1t8_jq91375wfcr_05jqwtr0000gn/T/podcast-mutation-y9vz_zou/publishe...       }\n                )\n            }\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n), 'Eligible feeds')
 ----------------------------- Captured stderr call -----------------------------
-2026-12-04 11:31:12.639 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-_ test_published_case_result_is_shown_by_the_app[children-any-settings2-6318] __
-tests/test_published_results.py:76: in test_published_case_result_is_shown_by_the_app
+2026-12-01 20:47:56.741 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+_ test_published_case_result_is_shown_by_the_app[children-any-settings2-6283] __
+tests/test_published_results.py:74: in test_published_case_result_is_shown_by_the_app
     assert _metric_value(app, "Eligible feeds") == expected_eligible
-E   AssertionError: assert 0 == 6318
-E    +  where 0 = _metric_value(AppTest(\n    _script_path='/private/var/folders/cg/_1t8_jq91375wfcr_05jqwtr0000gn/T/podcast-mutation-byvcnnuv/publishe...       }\n                )\n            }\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n), 'Eligible feeds')
+E   AssertionError: assert 0 == 6283
+E    +  where 0 = _metric_value(AppTest(\n    _script_path='/private/var/folders/cg/_1t8_jq91375wfcr_05jqwtr0000gn/T/podcast-mutation-y9vz_zou/publishe...       }\n                )\n            }\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n), 'Eligible feeds')
 ----------------------------- Captured stderr call -----------------------------
-2026-12-04 11:31:13.977 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-_ test_published_case_result_is_shown_by_the_app[children-not-explicit-settings3-5858] _
-tests/test_published_results.py:76: in test_published_case_result_is_shown_by_the_app
+2026-12-01 20:47:57.411 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+_ test_published_case_result_is_shown_by_the_app[children-not-explicit-settings3-5826] _
+tests/test_published_results.py:74: in test_published_case_result_is_shown_by_the_app
     assert _metric_value(app, "Eligible feeds") == expected_eligible
-E   AssertionError: assert 0 == 5858
-E    +  where 0 = _metric_value(AppTest(\n    _script_path='/private/var/folders/cg/_1t8_jq91375wfcr_05jqwtr0000gn/T/podcast-mutation-byvcnnuv/publishe...       }\n                )\n            }\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n), 'Eligible feeds')
+E   AssertionError: assert 0 == 5826
+E    +  where 0 = _metric_value(AppTest(\n    _script_path='/private/var/folders/cg/_1t8_jq91375wfcr_05jqwtr0000gn/T/podcast-mutation-y9vz_zou/publishe...       }\n                )\n            }\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n), 'Eligible feeds')
 ----------------------------- Captured stderr call -----------------------------
-2026-12-04 11:31:15.022 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:47:58.126 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 _ test_published_case_result_is_shown_by_the_app[spanish-music-all-variants-settings4-1567] _
-tests/test_published_results.py:76: in test_published_case_result_is_shown_by_the_app
+tests/test_published_results.py:74: in test_published_case_result_is_shown_by_the_app
     assert _metric_value(app, "Eligible feeds") == expected_eligible
 E   AssertionError: assert 0 == 1567
-E    +  where 0 = _metric_value(AppTest(\n    _script_path='/private/var/folders/cg/_1t8_jq91375wfcr_05jqwtr0000gn/T/podcast-mutation-byvcnnuv/publishe...       }\n                )\n            }\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n), 'Eligible feeds')
+E    +  where 0 = _metric_value(AppTest(\n    _script_path='/private/var/folders/cg/_1t8_jq91375wfcr_05jqwtr0000gn/T/podcast-mutation-y9vz_zou/publishe...       }\n                )\n            }\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n), 'Eligible feeds')
 ----------------------------- Captured stderr call -----------------------------
-2026-12-04 11:31:16.950 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-_ test_published_case_result_is_shown_by_the_app[wellness-health-settings5-20821] _
-tests/test_published_results.py:76: in test_published_case_result_is_shown_by_the_app
+2026-12-01 20:47:59.044 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+_ test_published_case_result_is_shown_by_the_app[wellness-health-settings5-20788] _
+tests/test_published_results.py:74: in test_published_case_result_is_shown_by_the_app
     assert _metric_value(app, "Eligible feeds") == expected_eligible
-E   AssertionError: assert 0 == 20821
-E    +  where 0 = _metric_value(AppTest(\n    _script_path='/private/var/folders/cg/_1t8_jq91375wfcr_05jqwtr0000gn/T/podcast-mutation-byvcnnuv/publishe...       }\n                )\n            }\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n), 'Eligible feeds')
+E   AssertionError: assert 0 == 20788
+E    +  where 0 = _metric_value(AppTest(\n    _script_path='/private/var/folders/cg/_1t8_jq91375wfcr_05jqwtr0000gn/T/podcast-mutation-y9vz_zou/publishe...       }\n                )\n            }\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n), 'Eligible feeds')
 ----------------------------- Captured stderr call -----------------------------
-2026-12-04 11:31:17.821 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:47:59.658 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 =========================== short test summary info ============================
-FAILED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[true-crime-30-days-settings0-2257]
-FAILED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[true-crime-90-days-settings1-2680]
-FAILED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[children-any-settings2-6318]
-FAILED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[children-not-explicit-settings3-5858]
+FAILED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[true-crime-30-days-settings0-2256]
+FAILED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[true-crime-90-days-settings1-2679]
+FAILED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[children-any-settings2-6283]
+FAILED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[children-not-explicit-settings3-5826]
 FAILED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[spanish-music-all-variants-settings4-1567]
-FAILED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[wellness-health-settings5-20821]
-6 failed in 10.14s
+FAILED tests/test_published_results.py::test_published_case_result_is_shown_by_the_app[wellness-health-settings5-20788]
+6 failed in 6.00s

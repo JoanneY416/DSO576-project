@@ -202,13 +202,11 @@ def screen_feeds(
         after_content["discovery_score"] >= min_discovery_score
     ].copy()
 
-    # The UUID derived from an empty feed address is shared by unrelated feeds.
-    # Like a blank GUID, it cannot identify duplicate feeds. Match that sentinel
-    # case-insensitively; retain the existing case-sensitive rule for other GUIDs.
-    empty_address_guid = "c9c7bad3-4712-514e-9ebd-d1e208fa1b76"
-    guid = score_qualified["guid_normalized"]
-    usable_guid = guid.ne("") & guid.str.lower().ne(empty_address_guid)
-    duplicate_guid = usable_guid & guid.duplicated(keep="first")
+    # Legacy queue definition: keep the first row of each nonblank GUID group.
+    # A shared/placeholder GUID can belong to unrelated feeds; disclose this limit.
+    duplicate_guid = score_qualified["guid_normalized"].ne("") & score_qualified[
+        "guid_normalized"
+    ].duplicated(keep="first")
     eligible = score_qualified.loc[~duplicate_guid].copy()
     eligible = eligible.sort_values(
         ["discovery_score", "episode_count", "title"],
@@ -312,6 +310,11 @@ st.write(
     f"{len(eligible):,} **{language_choice}** **{category}** feed(s) meet the selected screening rules. "
     "This is a research queue, not a recommendation to acquire or partner."
 )
+st.caption(
+    "Counting rule: each repeated nonblank GUID keeps only its first feed. "
+    "Shared or placeholder GUIDs can merge unrelated feeds, so the queue may omit "
+    "otherwise eligible feeds and is not a verified unique-show count."
+)
 
 if eligible.empty:
     st.info(
@@ -355,7 +358,7 @@ with st.expander("Definitions and limits", expanded=True):
         - **Active** means its latest nonzero episode timestamp is within the selected window before the original source snapshot ({snapshot.date():%Y-%m-%d}), not necessarily active today.
         - **Language** and **category** are self-declared feed metadata; category is a match in category fields 1–8.
         - **Language choices:** “all variants” includes the base language and its regional/script tags (for example, Spanish includes es, es-mx and es-es). A choice with a specific tag matches only that tag. Language tags do not establish audience location.
-        - Repeated usable Podcast GUIDs are deduplicated by retaining the first feed. Missing GUIDs and the known placeholder made from an empty feed address remain as separate feeds; that placeholder is shared by unrelated shows. Other GUID collisions may still occur, so this is not a count of verified unique shows.
+        - The legacy queue keeps the first feed for every repeated nonblank GUID; blank GUIDs remain. Shared or placeholder GUIDs can merge unrelated feeds, so the count may omit eligible feeds and does not establish unique shows.
         - The discovery score is a Podcast Index discovery signal. It is **not** audience size, downloads, revenue, ownership, rights, brand safety, or acquisition value.
         - Shortlisted feeds still require audience, rights, ownership, editorial, commercial, and brand-safety review before any partnership decision.
         - The scope contains rows extracted from the original Podcast Index database, not a random sample. It includes every row that the app's supported settings can return; a promising feed outside this language/category scope cannot appear.

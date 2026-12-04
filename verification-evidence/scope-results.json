@@ -6,7 +6,7 @@
   "cases": [
     {
       "name": "true-crime-30-days",
-      "eligible": 2257,
+      "eligible": 2256,
       "all_funnel_counts": [
         68445,
         40268,
@@ -14,9 +14,9 @@
         2266,
         2266,
         2266,
-        2257
+        2256
       ],
-      "ordered_ids_sha256": "9b3aee372558b4b5d1171f7ef3bb44a26c6e30f689cbb8763de03969af7b2f5b",
+      "ordered_ids_sha256": "95595c9bc6480aa7250711362ac1f10964f6f71bea1aefe30e6f814a3a137c34",
       "first_ten_ids": [
         923571,
         7624359,
@@ -33,7 +33,7 @@
     },
     {
       "name": "true-crime-90-days",
-      "eligible": 2680,
+      "eligible": 2679,
       "all_funnel_counts": [
         68445,
         52609,
@@ -41,9 +41,9 @@
         2691,
         2691,
         2691,
-        2680
+        2679
       ],
-      "ordered_ids_sha256": "51635ed791a00aadeb2b5b38273bf0f667040f1fb6d8a014332711d9d4a480ff",
+      "ordered_ids_sha256": "6fc2593ad9a959544fb5b0245f26afbac17535f0b463aa9ca9552b5158b31158",
       "first_ten_ids": [
         923571,
         7624359,
@@ -60,7 +60,7 @@
     },
     {
       "name": "children-any",
-      "eligible": 6318,
+      "eligible": 6283,
       "all_funnel_counts": [
         68445,
         52609,
@@ -68,9 +68,9 @@
         6377,
         6377,
         6377,
-        6318
+        6283
       ],
-      "ordered_ids_sha256": "ed534f45e0ede627f81dca161cda7dfad6c223cdba2723d771fdce6129218e35",
+      "ordered_ids_sha256": "cfcfaf76c754465ea64ba01bb4b55cfec3dbd9a3eb862eb561ba661ddc8ca03c",
       "first_ten_ids": [
         3026387,
         7291918,
@@ -87,7 +87,7 @@
     },
     {
       "name": "children-not-explicit",
-      "eligible": 5858,
+      "eligible": 5826,
       "all_funnel_counts": [
         68445,
         52609,
@@ -95,9 +95,9 @@
         6377,
         5916,
         5916,
-        5858
+        5826
       ],
-      "ordered_ids_sha256": "6773724e447c3905849e6b560a2b01b8c44555f6c61b7683e2919e6ee49b7f04",
+      "ordered_ids_sha256": "f3f90faad65c980c9c1a1876da42ad45f49a32019b478439d6bca8f21cda23bb",
       "first_ten_ids": [
         3026387,
         7170927,
@@ -141,7 +141,7 @@
     },
     {
       "name": "wellness-health",
-      "eligible": 20821,
+      "eligible": 20788,
       "all_funnel_counts": [
         68445,
         52609,
@@ -149,9 +149,9 @@
         20880,
         20880,
         20880,
-        20821
+        20788
       ],
-      "ordered_ids_sha256": "355686ef9783dfcad130b36bc2f260908fe36b9f6807b58d424f701c2353a97c",
+      "ordered_ids_sha256": "833c6925036c5f91234edef16f690cdd14b07dfb17f58e75a7e312d6f53bf521",
       "first_ten_ids": [
         217806,
         839823,

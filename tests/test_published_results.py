@@ -9,23 +9,21 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-# Expected totals changed only after the independent SQL scope check and
-# check_guid_fix.py verified the restored known-placeholder rows.
 CASES = [
     (
         "true-crime-30-days",
         {"category": "true crime", "language": "English (all variants)", "days": 30},
-        2257,
+        2256,
     ),
     (
         "true-crime-90-days",
         {"category": "true crime", "language": "English (all variants)", "days": 90},
-        2680,
+        2679,
     ),
     (
         "children-any",
         {"category": "kids", "language": "English (all variants)", "days": 90},
-        6318,
+        6283,
     ),
     (
         "children-not-explicit",
@@ -35,7 +33,7 @@ CASES = [
             "days": 90,
             "explicit": "Not explicit only",
         },
-        5858,
+        5826,
     ),
     (
         "spanish-music-all-variants",
@@ -45,7 +43,7 @@ CASES = [
     (
         "wellness-health",
         {"category": "health", "language": "English (all variants)", "days": 90},
-        20821,
+        20788,
     ),
 ]
 

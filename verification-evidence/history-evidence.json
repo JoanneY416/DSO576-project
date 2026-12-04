@@ -25,7 +25,7 @@
       "url": "https://github.com/JoanneY416/DSO576-project/commit/66568d3d0b595505fb5b9841b09741458455092d"
     }
   ],
-  "app_unchanged_since_live_record": true,
+  "app_unchanged_since_live_record": false,
   "scope_unchanged_since_live_record": true,
   "screenshots": [
     {
@@ -60,5 +60,6 @@
   "limitations": [
     "This indexes actual historical team records; it is not a new public-browser session.",
     "The publisher-original database and its raw console output were not found in the tracked tree. The source-result table remains the committed historical evidence."
-  ]
+  ],
+  "guid_policy": "Restored first nonblank GUID grouping at user request; visible limitation added"
 }

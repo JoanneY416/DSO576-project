@@ -1,6 +1,6 @@
 # Podcast Opportunity Explorer validation
 
-> Evidence update: this report retains the team's committed original-source results and public-app screenshots. Additional local checks verify all six bundled results and their full order. A new publisher-original execution is not claimed. The final demo video is submitted separately as `demo.mov`; its on-screen walkthrough uses the final public app.
+> Evidence update: this report retains the team's committed original-source results and public-app screenshots. Additional local checks verify all six bundled results and their full order. A new publisher-original execution is not claimed. The final demo video is submitted separately as `demo.mp4`; its on-screen walkthrough uses the final public app.
 
 Podcast Opportunity Explorer helps iHeartMedia content-acquisition managers make an initial research queue of podcast feeds to investigate. The app searches a complete, stated 68,445-row decision scope extracted from the 4,773,746-row Podcast Index source snapshot of November 28, 2026. It supports English and Spanish language variants in the True Crime, Kids, Health, and Music categories, using category, activity window, episode history, explicit-content preference, and a discovery-score threshold. It supports research prioritization, not an acquisition decision: the data do not measure audience, rights, ownership, revenue, brand safety, or commercial fit.
 
@@ -437,4 +437,33 @@ This report records repeatable checks of the current repository build, which rea
 
 4. **Data problems.** The duplicate-GUID test confirms that a repeated nonblank GUID is not counted twice while a blank GUID is retained. Loader tests cover zero/missing timestamps, blank episode counts, malformed discovery scores, and whitespace/case normalization. Language tests cover regional tags, including the boundary between `es` and an unrelated tag beginning with the same letters. These tests found the previously reported risk that regional Spanish tags could be omitted; the all-variants rule and its real-data test now protect that behavior. They do not prove that the publisher's source is error-free, so source-metadata limits remain stated beside the results.
 
-5. **Consistency.** The published-result tests compare the displayed card and displayed table for the True Crime, children, Spanish-music, and wellness case selections. The mutation check in the preceding section showed that a wrong page-to-calculation call changes the displayed True Crime result and fails the test. The repository already contains final-scope screenshots and updated case narratives. Those are evidence inherited from commit 66568d3, not newly captured in this review. The historical public records are indexed in part 3, and code/data identity has been checked. The regenerated PDFs were rendered for layout inspection; text extraction confirms the required item numbers and recorded test evidence are present. The final `demo.mov` walkthrough is included in the hand-in package. A signed-out live-link check immediately before hand-in remains the final release check.
+5. **Consistency.** The published-result tests compare the displayed card and displayed table for the True Crime, children, Spanish-music, and wellness case selections. The mutation check in the preceding section showed that a wrong page-to-calculation call changes the displayed True Crime result and fails the test. The repository already contains final-scope screenshots and updated case narratives. Those are evidence inherited from commit 66568d3, not newly captured in this review. The historical public records are indexed in part 3, and code/data identity has been checked. The regenerated PDFs were rendered for layout inspection; text extraction confirms the required item numbers and recorded test evidence are present. The final `demo.mp4` walkthrough is included in the hand-in package. A signed-out live-link check immediately before hand-in remains the final release check.
+
+
+## Explicit restoration of the legacy GUID policy
+
+The user requested restoring the pre-exception GUID-grouped queue after the
+placeholder correction was explained. The exception added by commit 289fbd0
+was reverted in the app, independent SQL checker, and legacy sample oracle.
+The eligible counts are again 2,256 / 2,679 (True Crime 30/90 days), 6,283 /
+5,826 (Kids Any/Not explicit only), 1,567 (Spanish Music), and 20,788 (Health).
+These are calculated results of the restored policy, not hardcoded display
+values. The underlying source data and the uploaded video are unchanged.
+
+The limitation is intentional and visible next to the result: shared or
+placeholder GUIDs may merge unrelated feeds and omit otherwise eligible rows.
+The count is not a verified unique-show count; the placeholder collision is not
+claimed fixed. Other source limitations and the historical source checks remain.
+
+Two placeholder-exemption checks in `tests/test_placeholder_guid.py` were removed
+with the reverted feature. Their replacement, `tests/test_legacy_guid_policy.py`,
+characterizes the requested legacy grouping in pandas and SQL, including blank
+values and case-sensitive nonblank groups. This does not prove identity of the
+merged records. The rest of the regression suite is retained.
+
+Command: `uv run pytest -q`
+
+```text
+....................................................                     [100%]
+52 passed in 38.53s
+```

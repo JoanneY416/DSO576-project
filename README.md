@@ -16,7 +16,7 @@ The team tested the link in an incognito browser window. Before submitting, test
 
 <https://www.youtube.com/watch?v=ZsCTqS07-Hw>
 
-The submitted `demo.mov` file is included in the repository root and will be
+The submitted `demo.mp4` file is included in the repository root and will be
 included in the final hand-in ZIP. The YouTube link is provided only as a viewing
 backup.
 
@@ -122,3 +122,12 @@ uv run python check_scope_results.py
 This check uses the bundled scope, and supplements the publisher-original check;
 it does not prove extraction coverage by itself. Historical public/source
 verification is indexed in `verification-evidence/history-evidence.json`.
+
+## Restored GUID-grouped queue definition
+
+At the user's request, the release restores the legacy first-row-per-nonblank-
+GUID rule, including shared placeholder values. True Crime/English/90 days/20
+episodes/Any/score 0 therefore returns 2,679 rather than 2,680. The app states
+beside the result that shared GUIDs may merge unrelated feeds. This is an
+intentional grouping definition with a known limitation, not a claim that the
+placeholder collision has been resolved. Blank GUID rows remain separate.
