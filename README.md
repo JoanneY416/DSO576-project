@@ -16,6 +16,10 @@ The team tested the link in an incognito browser window. Before submitting, test
 
 <https://www.youtube.com/watch?v=ZsCTqS07-Hw>
 
+The submitted `demo.mov` file is included in the repository root and will be
+included in the final hand-in ZIP. The YouTube link is provided only as a viewing
+backup.
+
 ## Data
 
 The app uses `data/podcastindex_decision_scope.db`, a 68,445-row SQLite scope built from the original Podcast Index database downloaded on November 28, 2026. It includes every source row that the app's supported settings can return: English or Spanish variants, one of the four supported categories, a valid latest-episode timestamp inside the broadest available 180-day window, discovery score at least zero, and any episode count or explicit flag. It is therefore complete for the app's stated scope, but it does not search other languages or categories. Each row is a crawled podcast feed, not necessarily a unique show.

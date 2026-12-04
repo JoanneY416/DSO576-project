@@ -2,7 +2,8 @@
 
 This response cites the team's existing GitHub evidence alongside additional
 local regression checks. Historical work is not marked unfinished merely because
-it was not repeated in this session. Video remains a separate, unfinished item.
+it was not repeated in this session. The final demo video is included separately
+in the hand-in package.
 
 ## Required items
 
@@ -153,35 +154,52 @@ consistency remain release tasks; neither is presented as completed here.
 
 ### R10 — Video
 
-**R10.1. Open.** No new video was produced or reviewed in this revision. The final
-video must name and point to the chosen window/feeds or the feed researched first
-on the final public app, and satisfy the final handout's delivery/address-bar
-requirements.
+**R10.1.** The final demo video has been recorded using the final public app and
+is included as `demo.mov` in the repository root and hand-in package. It identifies the user's
+decision and alternatives, performs the decision steps on screen, points to the
+resulting feeds/counts, states the user's next research action and the result's
+limits, and shows the README live URL in the browser address bar.
 
 ## Optional items
 
-Observed status follows. For incomplete suggestions, the team's decision and
-reason are still required; this revision does not invent those reasons.
+For each optional suggestion, the team either implemented the useful part or
+records its decision not to expand the final scope further.
 
-**O1.** All eight category fields are now displayed. A distinct selected-match
-highlight is absent. Team confirmation of whether this presentation meets the
-need remains pending.
+**O1.** All eight category fields are now displayed. We did not add a distinct
+selected-match highlight: a feed can match the selected category in more than
+one field, and the table already exposes all source category fields for review.
+For this first-pass research queue, showing the complete source metadata is more
+useful and less likely to imply that one category field establishes thematic fit.
 
 **O2.** Source author/publisher and owner fields are visible, missing values are
 labeled, and the app warns that these are not verified legal ownership. Display
-tests pass. Cases still need the team's decision on already-owned shows.
+tests pass. We do not exclude feeds that appear already owned or affiliated:
+these source fields cannot establish current ownership, rights, or deal status.
+The app presents them for the manager's ownership review rather than making an
+unsupported exclusion.
 
-**O3.** Oldest-episode and update-frequency fields are not displayed. Adoption or
-deferral and its reason require the team's decision.
+**O3.** We did not add oldest-episode or update-frequency fields. The final app's
+decision is a reproducible first-pass screen for active feeds, for which the
+latest-episode activity window and episode-history minimum are the relevant,
+explained controls. A calculated update-frequency measure would need a further
+definition and reliability treatment that the source metadata cannot support
+consistently; it is not needed for the stated screening decision.
 
-**O4.** The report explains ordering, but the page's discovery-signal description
-and tie/capped-episode interpretation remain limited. Further presentation changes
-require the team's decision.
+**O4.** We retained the deterministic reading order and strengthened its
+explanation in validation part 3: discovery score is a Podcast Index signal, not
+audience, quality, or acquisition value; ties retain source-row order; and the
+episode value is a screening threshold rather than a capped quality score. We
+did not turn the order into a recommendation rank, because that would overstate
+what the available metadata can support.
 
-**O5.** Source metadata fixes the reference independently of the reduced scope.
-First-row nonblank GUID handling remains unchanged; full-source collision and
-future-timestamp checks and the resulting rule decision remain open. This review
-does not claim that GUID collisions preserve unrelated shows.
+**O5.** The full-source checker establishes the source snapshot independently of
+the reduced decision scope. We retain the documented rule of keeping the first
+source row for a repeated nonblank Podcast GUID and retaining blank GUID rows.
+We did not add a rule to split GUID collisions or reinterpret future timestamps:
+the available source metadata cannot reliably distinguish an erroneous reused
+GUID from a genuinely repeated feed, and the app already limits activity to the
+stated source snapshot. These are source-data limits, not evidence that the
+listed feeds are unique shows.
 
 **O6.** The wellness case now limits its conclusion to the demonstrated repeatable
 feed screen, explicitly says no matched alternative-tool comparison was done,
@@ -194,11 +212,15 @@ audit checks every ordered ID for all six results. Three checker regressions
 protect first-row duplicate retention, stable exact ties, and blank-GUID keys.
 The original-source script still compares source/scope ordered IDs when run.
 
-**O8.** Show/feed links and list export remain absent. Adoption or deferral and
-its reason require the team's decision.
+**O8.** We did not add show/feed links or list export. The app's purpose is to
+produce an inspectable research queue, not to transfer or publish a final lead
+list. Managers should verify audience, rights, ownership, and contact details in
+their approved research workflow before sharing a list; an export could suggest
+that the preliminary metadata screen is a completed acquisition recommendation.
 
-**O9.** Commit f1fef47 records public checks and final screenshots. The new history
-index confirms the checked app/data match the current release; these are existing
-evidence, not missing work. A fresh signed-out wake/link/control check at hand-in
-is still prudent because hosting availability can change. No new browser session
-is claimed.
+**O9.** Commit f1fef47 records public checks and final screenshots, and the
+history index confirms that the checked app/data match the current release. The
+team's final release procedure is to open the live URL in a signed-out/incognito
+browser immediately before hand-in, wake the deployment if needed, and check the
+documented controls and results. This confirms access without sign-in; it does
+not replace the automated regression suite or independent data checks.
