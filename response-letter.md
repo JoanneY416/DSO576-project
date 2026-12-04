@@ -131,15 +131,16 @@ to that error, not every possible error.
 
 **R8.3.** Published-page tests read the same SQLite scope as the app and assert
 both the displayed metric and table length. Fixtures add boundary coverage. The scope audit also checks every ordered ID.
-Three focused regressions protect the corrected SQL checker's source-first
-deduplication, exact-tie stability, and blank-GUID key isolation. No existing
-test was removed or weakened.
+Four focused regressions protect the corrected SQL checker's source-first
+deduplication, exact-tie stability, blank-GUID key isolation, and the known
+placeholder GUID generated from an empty feed address. No existing test was
+removed or weakened.
 
 **R8.4.** Part 4 now consistently explains that `check_standalone.py` checks files
 and HTTP health/root responses, not successful page calculation. Page-level
 AppTest checks provide separate evidence.
 
-The complete updated suite reports **50 passed**. The complete output is
+The complete updated suite reports **52 passed**. The complete output is
 `verification-evidence/final-tests.txt`.
 
 ### R9 — Hardening
@@ -193,13 +194,15 @@ did not turn the order into a recommendation rank, because that would overstate
 what the available metadata can support.
 
 **O5.** The full-source checker establishes the source snapshot independently of
-the reduced decision scope. We retain the documented rule of keeping the first
-source row for a repeated nonblank Podcast GUID and retaining blank GUID rows.
-We did not add a rule to split GUID collisions or reinterpret future timestamps:
-the available source metadata cannot reliably distinguish an erroneous reused
-GUID from a genuinely repeated feed, and the app already limits activity to the
-stated source snapshot. These are source-data limits, not evidence that the
-listed feeds are unique shows.
+the reduced decision scope. We fixed the known UUID placeholder created when a
+feed address is empty: it is shared by unrelated feeds and is now retained like
+a missing GUID rather than deduplicated. `check_guid_fix.py`,
+`tests/test_placeholder_guid.py`, and `verification-evidence/guid-fix-results.txt`
+show that the change restores 1, 1, 35, 32, 0, and 33 rows respectively across
+the six published screens, while preserving every previously retained row.
+Other repeated usable GUIDs still retain the first source row. The source cannot
+by itself prove that every remaining GUID identifies a unique show, so the app
+states this as a source-data limit rather than a verified unique-show count.
 
 **O6.** The wellness case now limits its conclusion to the demonstrated repeatable
 feed screen, explicitly says no matched alternative-tool comparison was done,
