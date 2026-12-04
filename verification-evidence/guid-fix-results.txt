@@ -1,0 +1,7 @@
+true-crime-30-days: 2256 -> 2257; restored 1 placeholder feeds; earlier stages unchanged
+true-crime-90-days: 2679 -> 2680; restored 1 placeholder feeds; earlier stages unchanged
+children-any: 6283 -> 6318; restored 35 placeholder feeds; earlier stages unchanged
+children-not-explicit: 5826 -> 5858; restored 32 placeholder feeds; earlier stages unchanged
+spanish-music-all-variants: 1567 -> 1567; restored 0 placeholder feeds; earlier stages unchanged
+wellness-health: 20788 -> 20821; restored 33 placeholder feeds; earlier stages unchanged
+PASS: no previously retained row lost; all restored rows have the known placeholder.

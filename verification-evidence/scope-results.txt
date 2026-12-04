@@ -1,11 +1,11 @@
 Bundled SQLite cross-check only; not publisher-original verification
 Rows: 68445; score range: [0, 9]
-true-crime-30-days: 2256 eligible; PASS: all funnel counts and every ordered ID agree
-true-crime-90-days: 2679 eligible; PASS: all funnel counts and every ordered ID agree
-children-any: 6283 eligible; PASS: all funnel counts and every ordered ID agree
-children-not-explicit: 5826 eligible; PASS: all funnel counts and every ordered ID agree
+true-crime-30-days: 2257 eligible; PASS: all funnel counts and every ordered ID agree
+true-crime-90-days: 2680 eligible; PASS: all funnel counts and every ordered ID agree
+children-any: 6318 eligible; PASS: all funnel counts and every ordered ID agree
+children-not-explicit: 5858 eligible; PASS: all funnel counts and every ordered ID agree
 spanish-music-all-variants: 1567 eligible; PASS: all funnel counts and every ordered ID agree
-wellness-health: 20788 eligible; PASS: all funnel counts and every ordered ID agree
+wellness-health: 20821 eligible; PASS: all funnel counts and every ordered ID agree
 Opening feeds inspected:
   923571: 48 Hours
   7624359: Always True Crime

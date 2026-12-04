@@ -112,8 +112,9 @@ def screen_case(
         ), ranked AS (
             SELECT source_position, id, title, episodeCount, popularityScore,
                    ROW_NUMBER() OVER (
-                       PARTITION BY (guid = ''),
-                           CASE WHEN guid = '' THEN CAST(source_position AS TEXT) ELSE guid END
+                       PARTITION BY (lower(guid) IN ('', 'c9c7bad3-4712-514e-9ebd-d1e208fa1b76')),
+                           CASE WHEN lower(guid) IN ('', 'c9c7bad3-4712-514e-9ebd-d1e208fa1b76')
+                                THEN CAST(source_position AS TEXT) ELSE guid END
                        ORDER BY source_position
                    ) AS guid_position
             FROM candidates

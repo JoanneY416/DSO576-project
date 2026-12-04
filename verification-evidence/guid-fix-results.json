@@ -1,0 +1,462 @@
+{
+  "scope": "Bundled data only; old-rule emulation, not a fresh publisher-original execution",
+  "historical_base": "5ac3e0721febddbfaa650cd861c4db67c632c70f",
+  "placeholder": "c9c7bad3-4712-514e-9ebd-d1e208fa1b76",
+  "cases": [
+    {
+      "case": "true-crime-30-days",
+      "before": 2256,
+      "after": 2257,
+      "restored": 1,
+      "restored_feeds": [
+        {
+          "id": 5759596,
+          "title": "podcast episode – CRIMEandSTUFF"
+        }
+      ]
+    },
+    {
+      "case": "true-crime-90-days",
+      "before": 2679,
+      "after": 2680,
+      "restored": 1,
+      "restored_feeds": [
+        {
+          "id": 5759596,
+          "title": "podcast episode – CRIMEandSTUFF"
+        }
+      ]
+    },
+    {
+      "case": "children-any",
+      "before": 6283,
+      "after": 6318,
+      "restored": 35,
+      "restored_feeds": [
+        {
+          "id": 745292,
+          "title": "podcasts Archives - Dana K. White: A Slob Comes Clean"
+        },
+        {
+          "id": 6310801,
+          "title": "Adventure – Retro Radio Podcast"
+        },
+        {
+          "id": 5907534,
+          "title": "Detective and Mystery – Retro Radio Podcast"
+        },
+        {
+          "id": 6373352,
+          "title": "Gunsmoke – Retro Radio Podcast"
+        },
+        {
+          "id": 6371643,
+          "title": "Superman – Retro Radio Podcast"
+        },
+        {
+          "id": 717899,
+          "title": "Sleep Whispers: Relax with ASMR bedtime sleep stories for kids and adults."
+        },
+        {
+          "id": 6738834,
+          "title": "Lux – Retro Radio Podcast"
+        },
+        {
+          "id": 6603342,
+          "title": "Yours Truly Johnny Dollar – Retro Radio Podcast"
+        },
+        {
+          "id": 6734856,
+          "title": "Greatest Story – Retro Radio Podcast"
+        },
+        {
+          "id": 6612668,
+          "title": "Boston Blackie – Retro Radio Podcast"
+        },
+        {
+          "id": 6594525,
+          "title": "21st Precinct – Retro Radio Podcast"
+        },
+        {
+          "id": 6312414,
+          "title": "Sherlock Holmes – Retro Radio Podcast"
+        },
+        {
+          "id": 1398834,
+          "title": "Divine Office – Liturgy of the Hours of the Roman Catholic Church (Breviary)"
+        },
+        {
+          "id": 5719413,
+          "title": "Podcast Archives - The Canine Paradigm"
+        },
+        {
+          "id": 5719414,
+          "title": "Training Archives - The Canine Paradigm"
+        },
+        {
+          "id": 5719411,
+          "title": "education Archives - The Canine Paradigm"
+        },
+        {
+          "id": 516323,
+          "title": "Detective and Mystery – Retro Radio Podcast"
+        },
+        {
+          "id": 5925518,
+          "title": "Drama – Retro Radio Podcast"
+        },
+        {
+          "id": 5723222,
+          "title": "Jack Benny – Retro Radio Podcast"
+        },
+        {
+          "id": 6061345,
+          "title": "Music – Retro Radio Podcast"
+        },
+        {
+          "id": 5854461,
+          "title": "Retro Original – Retro Radio Podcast"
+        },
+        {
+          "id": 6357888,
+          "title": "Science Fiction – Retro Radio Podcast"
+        },
+        {
+          "id": 6023972,
+          "title": "Western – Retro Radio Podcast"
+        },
+        {
+          "id": 6342763,
+          "title": "Philip Marlowe – Retro Radio Podcast"
+        },
+        {
+          "id": 6061305,
+          "title": "Casey Crime Photographer – Retro Radio Podcast"
+        },
+        {
+          "id": 6649724,
+          "title": "Sam Spade – Retro Radio Podcast"
+        },
+        {
+          "id": 5986123,
+          "title": "Let George Do It – Retro Radio Podcast"
+        },
+        {
+          "id": 6681571,
+          "title": "Spike Jones – Retro Radio Podcast"
+        },
+        {
+          "id": 5907535,
+          "title": "Nero Wolfe – Retro Radio Podcast"
+        },
+        {
+          "id": 6013560,
+          "title": "Crime Club – Retro Radio Podcast"
+        },
+        {
+          "id": 2463285,
+          "title": "Dad's Guide to Twins Podcast"
+        },
+        {
+          "id": 5898202,
+          "title": "Documentary and Interview – Retro Radio Podcast"
+        },
+        {
+          "id": 6005540,
+          "title": "Whistler – Retro Radio Podcast"
+        },
+        {
+          "id": 6681557,
+          "title": "Adventures in Research – Retro Radio Podcast"
+        },
+        {
+          "id": 6023971,
+          "title": "Hop Along Cassidy – Retro Radio Podcast"
+        }
+      ]
+    },
+    {
+      "case": "children-not-explicit",
+      "before": 5826,
+      "after": 5858,
+      "restored": 32,
+      "restored_feeds": [
+        {
+          "id": 745292,
+          "title": "podcasts Archives - Dana K. White: A Slob Comes Clean"
+        },
+        {
+          "id": 6310801,
+          "title": "Adventure – Retro Radio Podcast"
+        },
+        {
+          "id": 5907534,
+          "title": "Detective and Mystery – Retro Radio Podcast"
+        },
+        {
+          "id": 6373352,
+          "title": "Gunsmoke – Retro Radio Podcast"
+        },
+        {
+          "id": 6371643,
+          "title": "Superman – Retro Radio Podcast"
+        },
+        {
+          "id": 717899,
+          "title": "Sleep Whispers: Relax with ASMR bedtime sleep stories for kids and adults."
+        },
+        {
+          "id": 6738834,
+          "title": "Lux – Retro Radio Podcast"
+        },
+        {
+          "id": 6603342,
+          "title": "Yours Truly Johnny Dollar – Retro Radio Podcast"
+        },
+        {
+          "id": 6734856,
+          "title": "Greatest Story – Retro Radio Podcast"
+        },
+        {
+          "id": 6612668,
+          "title": "Boston Blackie – Retro Radio Podcast"
+        },
+        {
+          "id": 6594525,
+          "title": "21st Precinct – Retro Radio Podcast"
+        },
+        {
+          "id": 6312414,
+          "title": "Sherlock Holmes – Retro Radio Podcast"
+        },
+        {
+          "id": 1398834,
+          "title": "Divine Office – Liturgy of the Hours of the Roman Catholic Church (Breviary)"
+        },
+        {
+          "id": 516323,
+          "title": "Detective and Mystery – Retro Radio Podcast"
+        },
+        {
+          "id": 5925518,
+          "title": "Drama – Retro Radio Podcast"
+        },
+        {
+          "id": 5723222,
+          "title": "Jack Benny – Retro Radio Podcast"
+        },
+        {
+          "id": 6061345,
+          "title": "Music – Retro Radio Podcast"
+        },
+        {
+          "id": 5854461,
+          "title": "Retro Original – Retro Radio Podcast"
+        },
+        {
+          "id": 6357888,
+          "title": "Science Fiction – Retro Radio Podcast"
+        },
+        {
+          "id": 6023972,
+          "title": "Western – Retro Radio Podcast"
+        },
+        {
+          "id": 6342763,
+          "title": "Philip Marlowe – Retro Radio Podcast"
+        },
+        {
+          "id": 6061305,
+          "title": "Casey Crime Photographer – Retro Radio Podcast"
+        },
+        {
+          "id": 6649724,
+          "title": "Sam Spade – Retro Radio Podcast"
+        },
+        {
+          "id": 5986123,
+          "title": "Let George Do It – Retro Radio Podcast"
+        },
+        {
+          "id": 6681571,
+          "title": "Spike Jones – Retro Radio Podcast"
+        },
+        {
+          "id": 5907535,
+          "title": "Nero Wolfe – Retro Radio Podcast"
+        },
+        {
+          "id": 6013560,
+          "title": "Crime Club – Retro Radio Podcast"
+        },
+        {
+          "id": 2463285,
+          "title": "Dad's Guide to Twins Podcast"
+        },
+        {
+          "id": 5898202,
+          "title": "Documentary and Interview – Retro Radio Podcast"
+        },
+        {
+          "id": 6005540,
+          "title": "Whistler – Retro Radio Podcast"
+        },
+        {
+          "id": 6681557,
+          "title": "Adventures in Research – Retro Radio Podcast"
+        },
+        {
+          "id": 6023971,
+          "title": "Hop Along Cassidy – Retro Radio Podcast"
+        }
+      ]
+    },
+    {
+      "case": "spanish-music-all-variants",
+      "before": 1567,
+      "after": 1567,
+      "restored": 0,
+      "restored_feeds": []
+    },
+    {
+      "case": "wellness-health",
+      "before": 20788,
+      "after": 20821,
+      "restored": 33,
+      "restored_feeds": [
+        {
+          "id": 2480093,
+          "title": "The Strong Life Project"
+        },
+        {
+          "id": 357121,
+          "title": "Ajahn Amaro Podcast by Amaravati"
+        },
+        {
+          "id": 445568,
+          "title": "Ajahn Sumedho Podcast by Amaravati"
+        },
+        {
+          "id": 1633760,
+          "title": "The Enormocast"
+        },
+        {
+          "id": 6462242,
+          "title": "Hide and Seek"
+        },
+        {
+          "id": 717899,
+          "title": "Sleep Whispers: Relax with ASMR bedtime sleep stories for kids and adults."
+        },
+        {
+          "id": 6377218,
+          "title": "English - The Bloodline with Blood Cancer United Podcast"
+        },
+        {
+          "id": 6595362,
+          "title": "Leukemia - The Bloodline with Blood Cancer United Podcast"
+        },
+        {
+          "id": 6377221,
+          "title": "Survivorship - The Bloodline with Blood Cancer United Podcast"
+        },
+        {
+          "id": 1467008,
+          "title": "Top Entrepreneurs Podcast | Enterprise Podcast Network"
+        },
+        {
+          "id": 6377216,
+          "title": "Treatment - The Bloodline with Blood Cancer United Podcast"
+        },
+        {
+          "id": 5753506,
+          "title": "The Last American Vagabond"
+        },
+        {
+          "id": 5714300,
+          "title": "Podcast Archives - Eric Roberts"
+        },
+        {
+          "id": 2732930,
+          "title": "Podcasts | Mary DeMuth"
+        },
+        {
+          "id": 2964413,
+          "title": "James Miller | LIFEOLOGY®"
+        },
+        {
+          "id": 5775677,
+          "title": "Mindful – Diabetes Daily Grind | Real Life Diabetes Podcast"
+        },
+        {
+          "id": 5929455,
+          "title": "Travel – Diabetes Daily Grind | Real Life Diabetes Podcast"
+        },
+        {
+          "id": 5648932,
+          "title": "REBEL EM – Emergency Medicine Blog"
+        },
+        {
+          "id": 41672,
+          "title": "Health Literacy Out Loud Podcast"
+        },
+        {
+          "id": 2491358,
+          "title": "Untoxicated Podcast"
+        },
+        {
+          "id": 1439579,
+          "title": "The Confidence Podcast Archives - Trish Blackwell"
+        },
+        {
+          "id": 4726383,
+          "title": "STEMTalks Archive - IHMC | Institute for Human & Machine Cognition"
+        },
+        {
+          "id": 4602162,
+          "title": "Mary DeMuth"
+        },
+        {
+          "id": 5769435,
+          "title": "Yoga Videos, Yoga Downloads, Free Yoga Videos, Yoga, Free Yoga, Melissa West, Dr Melissa West — Yoga videos and Yoga Membership Site with Dr. Melissa West. Canadas 1 FREE One Hour Weekly Online Yoga Show. Yoga videos and yoga downloads."
+        },
+        {
+          "id": 6748933,
+          "title": "Stem Cell Transplant - The Bloodline with Blood Cancer United Podcast"
+        },
+        {
+          "id": 2481756,
+          "title": "Addiction – Untoxicated Podcast"
+        },
+        {
+          "id": 2484468,
+          "title": "StefanieFaye"
+        },
+        {
+          "id": 5929454,
+          "title": "Fellow Grinder – Diabetes Daily Grind | Real Life Diabetes Podcast"
+        },
+        {
+          "id": 5769434,
+          "title": "Yoga Videos, Yoga Downloads, Free Yoga Videos, Yoga, Free Yoga, Melissa West, Dr Melissa West — Yoga videos and Yoga Membership Site with Dr. Melissa West. Canadas 1 FREE One Hour Weekly Online Yoga Show. Yoga videos and yoga downloads."
+        },
+        {
+          "id": 5775678,
+          "title": "Advocacy – Diabetes Daily Grind | Real Life Diabetes Podcast"
+        },
+        {
+          "id": 5929447,
+          "title": "Educational – Diabetes Daily Grind | Real Life Diabetes Podcast"
+        },
+        {
+          "id": 5929453,
+          "title": "Social – Diabetes Daily Grind | Real Life Diabetes Podcast"
+        },
+        {
+          "id": 5784579,
+          "title": "Featured Posts – Diabetes Daily Grind | Real Life Diabetes Podcast"
+        }
+      ]
+    }
+  ]
+}

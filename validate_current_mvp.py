@@ -77,6 +77,8 @@ def oracle(rows, category, language, days, minimum, explicit, score):
     eligible = []
     for row in qualified:
         guid = row["podcastGuid"].strip()
+        if guid.lower() == "c9c7bad3-4712-514e-9ebd-d1e208fa1b76":
+            guid = ""
         if guid and guid in seen:
             continue
         if guid:

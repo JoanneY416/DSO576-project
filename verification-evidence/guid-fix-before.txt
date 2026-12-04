@@ -1,0 +1,22 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_placeholder_and_blank_guids_survive_while_real_duplicates_are_removed[pandas] _
+tests/test_placeholder_guid.py:37: in test_placeholder_and_blank_guids_survive_while_real_duplicates_are_removed
+    assert actual == [101, 102, 103, 104, 105, 107]
+E   assert [101, 103, 104, 105] == [101, 102, 103, 104, 105, 107]
+E     
+E     At index 1 diff: 103 != 102
+E     Right contains 2 more items, first extra item: 105
+E     Use -v to get more diff
+_ test_placeholder_and_blank_guids_survive_while_real_duplicates_are_removed[sql] _
+tests/test_placeholder_guid.py:37: in test_placeholder_and_blank_guids_survive_while_real_duplicates_are_removed
+    assert actual == [101, 102, 103, 104, 105, 107]
+E   assert [101, 103, 104, 105] == [101, 102, 103, 104, 105, 107]
+E     
+E     At index 1 diff: 103 != 102
+E     Right contains 2 more items, first extra item: 105
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_placeholder_guid.py::test_placeholder_and_blank_guids_survive_while_real_duplicates_are_removed[pandas]
+FAILED tests/test_placeholder_guid.py::test_placeholder_and_blank_guids_survive_while_real_duplicates_are_removed[sql]
+2 failed in 0.66s
